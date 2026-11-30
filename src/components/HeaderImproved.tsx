@@ -38,6 +38,7 @@ const NAV_GROUPS: NavGroup[] = [
   {
     label: "Plan Your Trip",
     items: [
+      { to: "/guides/magnetic-island-ferry", label: "Magnetic Island Ferry" },
       { to: "/first-time-in-townsville", label: "First Time Visitors" },
       { to: "/accommodation", label: "Accommodation" },
       { to: "/accessible-townsville", label: "Accessibility Guide" },
