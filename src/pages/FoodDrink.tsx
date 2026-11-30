@@ -38,60 +38,210 @@ const TITLE = "Restaurants in Townsville: Best Places to Eat by Area";
 const DESCRIPTION =
   "Restaurants in Townsville by area: Strand waterfront cafés, CBD breakfast spots, Palmer Street dinners and family dining, plus hours and booking tips.";
 
-const EXAMPLES = [
+const VENUE_AREAS = [
   {
-    name: "C Bar",
-    area: "The Strand — Gregory Street headland",
-    category: "Waterfront café and bistro",
-    text: "An open-air deck almost on the sand, and one of the easiest places to combine a Strand walk with a relaxed coffee, breakfast or lunch by the water.",
-    image: cbarImage,
-    map: "https://www.google.com/maps/search/?api=1&query=Cbar+Townsville",
+    area: "The Strand and North Ward",
+    id: "where-strand",
+    venues: [
+      {
+        name: "C Bar",
+        known: "Waterside café and restaurant on the Gregory Street headland, for breakfast, coffee and a modern Australian dinner.",
+        price: "$$ · about $20–40 a head",
+        street: "80 Gregory Street",
+        map: "https://www.google.com/maps/search/?api=1&query=C+Bar+Townsville",
+        image: cbarImage,
+      },
+      {
+        name: "Longboard Bar & Grill",
+        known: "Lively beachfront dining on a sunny deck, with surfboards on the walls and modern Australian plates.",
+        price: "$$ · about $20–40 a head",
+        street: "The Strand Headlands, 80 Gregory Street",
+        map: "https://www.google.com/maps/search/?api=1&query=Longboard+Bar+%26+Grill+Townsville",
+        image: longboardImage,
+      },
+      {
+        name: "Juliette's Gelateria",
+        known: "Gelato and coffee in Strand Park, the classic stop after a walk or a swim.",
+        price: "Price not listed",
+        street: "Strand Park, corner of Landsborough Street",
+        map: "https://www.google.com/maps/search/?api=1&query=Juliette%27s+Gelateria+The+Strand+Townsville",
+        image: juliettesImage,
+      },
+      {
+        name: "Shorehouse",
+        known: "Asian-style dining facing the water: betel leaf, pork belly bao and its own butter chicken curry.",
+        price: "$$$ · about $40–100 a head",
+        street: "118 The Strand",
+        map: "https://www.google.com/maps/search/?api=1&query=Shorehouse+Townsville",
+      },
+      {
+        name: "The Watermark",
+        known: "Modern Australian food with water views, trading late into the evening.",
+        price: "$$ · about $20–60 a head",
+        street: "72–74 The Strand",
+        map: "https://www.google.com/maps/search/?api=1&query=The+Watermark+Townsville",
+      },
+      {
+        name: "Seaview Hotel",
+        known: "Wood-fired pizza and pub food in a casual room with a beer garden.",
+        price: "$$ · about $20–40 a head",
+        street: "56 The Strand",
+        map: "https://www.google.com/maps/search/?api=1&query=Seaview+Hotel+Townsville",
+      },
+      {
+        name: "Harold's Seafood",
+        known: "Fish and chips to carry across the road and eat on the foreshore.",
+        price: "$$ · about $20–40 a head",
+        street: "5/58 The Strand",
+        map: "https://www.google.com/maps/search/?api=1&query=Harold%27s+Seafood+The+Strand+Townsville",
+      },
+    ],
   },
   {
-    name: "Longboard Bar & Grill",
-    area: "The Strand",
-    category: "Casual waterfront",
-    text: "Laid-back beachfront dining that suits groups, families and a casual evening meal near the water.",
-    image: longboardImage,
-    map: "https://www.google.com/maps/search/?api=1&query=Longboard+Bar+Grill+Townsville",
+    area: "CBD and Flinders Street",
+    id: "where-cbd",
+    venues: [
+      {
+        name: "A Touch of Salt",
+        known: "Polished modern Australian dining with plenty of outdoor seating by Ross Creek. A special-occasion choice.",
+        price: "$$$ · about $60–160 a head",
+        street: "86–124 Ogden Street",
+        map: "https://www.google.com/maps/search/?api=1&query=A+Touch+of+Salt+Townsville",
+        image: saltImage,
+      },
+      {
+        name: "The Balcony",
+        known: "A long-standing spot for all-day breakfast and lunch in an old building looking over the street.",
+        price: "$$ · about $20–40 a head",
+        street: "287 Flinders Street",
+        map: "https://www.google.com/maps/search/?api=1&query=The+Balcony+Restaurant+Townsville",
+      },
+      {
+        name: "Townsville Brewing Co",
+        known: "House craft beers, tasting plates and pub meals inside the old post office, known locally as The Brewery.",
+        price: "$$ · about $20–40 a head",
+        street: "252 Flinders Street",
+        map: "https://www.google.com/maps/search/?api=1&query=Townsville+Brewing+Co",
+      },
+      {
+        name: "Shaw & Co.",
+        known: "Steakhouse in City Lane, known for steaks such as wagyu rump, with duck also popular.",
+        price: "$$$ · about $60–140 a head",
+        street: "383 Flinders Street (City Lane)",
+        map: "https://www.google.com/maps/search/?api=1&query=Shaw+and+Co+Townsville",
+      },
+      {
+        name: "Wild Rice Laos & Thai Cuisine",
+        known: "Unfussy Lao and Thai cooking: Vientiane chicken, pad thai and more.",
+        price: "$$ · about $40–60 a head",
+        street: "1/235 Flinders Street East",
+        map: "https://www.google.com/maps/search/?api=1&query=Wild+Rice+Laos+%26+Thai+Townsville",
+      },
+      {
+        name: "Bistro Sol",
+        known: "Modern Australian lunch and dinner, with hibachi skewers and reef fish among its signature dishes.",
+        price: "$$ · about $20–100 a head",
+        street: "409 Flinders Street",
+        map: "https://www.google.com/maps/search/?api=1&query=Bistro+Sol+Townsville",
+      },
+      {
+        name: "The Docks",
+        known: "Drinks and food on a pontoon, as close to the water as the CBD gets.",
+        price: "$$$ · about $40–120 a head",
+        street: "108 Flinders Street",
+        map: "https://www.google.com/maps/search/?api=1&query=The+Docks+Townsville",
+      },
+      {
+        name: "Rambutan Rooftop",
+        known: "A Mediterranean-style rooftop bar and restaurant on the third floor of Rambutan Resort.",
+        price: "Price not listed",
+        street: "113–119 Flinders Street",
+        map: "https://www.google.com/maps/search/?api=1&query=Rambutan+Resort+Townsville",
+      },
+      {
+        name: "Hooch and Fellow",
+        known: "A well-regarded cocktail bar in the Queens Building, for before or after dinner.",
+        price: "$$ · about $20–80 a head",
+        street: "181 Flinders Street",
+        map: "https://www.google.com/maps/search/?api=1&query=Hooch+and+Fellow+Townsville",
+      },
+    ],
   },
   {
-    name: "Juliette's Gelateria",
-    area: "The Strand",
-    category: "Coffee, gelato and light bites",
-    text: "A long-standing Strand stop for gelato, coffee and something light, with shaded outdoor seating facing the water.",
-    image: juliettesImage,
-    map: "https://www.google.com/maps/search/?api=1&query=Juliette's+The+Strand+Townsville",
+    area: "Palmer Street, South Townsville",
+    id: "where-palmer",
+    venues: [
+      {
+        name: "JAM Corner",
+        known: "Creative modern Australian food and tasting menus, served through the day.",
+        price: "$$$ · about $40–160 a head",
+        street: "1 Palmer Street",
+        map: "https://www.google.com/maps/search/?api=1&query=Jam+Corner+Townsville",
+        image: jamImage,
+      },
+      {
+        name: "Cactus Jack's",
+        known: "Busy Mexican dining room full of memorabilia, for fajitas, nachos and margaritas.",
+        price: "$$ · about $40–60 a head",
+        street: "21 Palmer Street",
+        map: "https://www.google.com/maps/search/?api=1&query=Cactus+Jack%27s+Palmer+Street+Townsville",
+      },
+      {
+        name: "Copper Bar & Grill",
+        known: "Bar and grill at the Grand Hotel, with a strong cocktail list.",
+        price: "$$ · about $40–60 a head",
+        street: "8 Palmer Street",
+        map: "https://www.google.com/maps/search/?api=1&query=Copper+Bar+%26+Grill+Townsville",
+      },
+      {
+        name: "Palmer's Bar and Kitchen",
+        known: "Casual modern Australian meals at the start of the strip.",
+        price: "$$ · about $20–40 a head",
+        street: "12 Palmer Street",
+        map: "https://www.google.com/maps/search/?api=1&query=Palmer%27s+Bar+and+Kitchen+South+Townsville",
+      },
+      {
+        name: "Harbourfront Hotel",
+        known: "Waterfront terrace with a view across Ross Creek.",
+        price: "$$ · about $20–40 a head",
+        street: "69 Palmer Street",
+        map: "https://www.google.com/maps/search/?api=1&query=Harbourfront+Hotel+Palmer+Street+Townsville",
+      },
+    ],
   },
   {
-    name: "Hoi Polloi",
-    area: "CBD",
-    category: "Breakfast and specialty coffee",
-    text: "A café-style option in the city centre that works well for breakfast or brunch before a CBD or museum morning.",
-    map: "https://www.google.com/maps/search/?api=1&query=Hoi+Polloi+Cafe+Townsville",
-  },
-  {
-    name: "Rambutan Rooftop",
-    area: "CBD",
-    category: "Rooftop bar and casual dinner",
-    text: "A rooftop setting in the city centre, useful when you want a drink and a casual meal with a view rather than a formal dinner.",
-    map: "https://www.google.com/maps/search/?api=1&query=Rambutan+Townsville",
-  },
-  {
-    name: "JAM Restaurant",
-    area: "Palmer Street",
-    category: "Destination dining",
-    text: "One of Townsville's better-known destination restaurants, and a common choice when visitors want a more considered meal on Palmer Street.",
-    image: jamImage,
-    map: "https://www.google.com/maps/search/?api=1&query=JAM+Restaurant+Townsville",
-  },
-  {
-    name: "A Touch of Salt",
-    area: "Palmer Street / riverfront",
-    category: "Nicer dinner",
-    text: "A long-established option for a nicer dinner near the river, popular for special occasions and couples.",
-    image: saltImage,
-    map: "https://www.google.com/maps/search/?api=1&query=A+Touch+of+Salt+Townsville",
+    area: "Northern suburbs",
+    id: "where-north",
+    venues: [
+      {
+        name: "hyve.",
+        known: "Bushland Beach café known for its coffee and breakfasts, including eggs Benedict with smoked salmon.",
+        price: "$$ · about $20–40 a head",
+        street: "289 Mount Low Parkway, Bushland Beach",
+        map: "https://www.google.com/maps/search/?api=1&query=hyve+cafe+Bushland+Beach",
+      },
+      {
+        name: "Bushland Beach Tavern",
+        known: "Local pub with an outdoor area and classics such as crumbed steak and salt and pepper calamari.",
+        price: "$$ · about $20–40 a head",
+        street: "70 Livistonia Close, Bushland Beach",
+        map: "https://www.google.com/maps/search/?api=1&query=Bushland+Beach+Tavern",
+      },
+      {
+        name: "North Shore Tavern",
+        known: "Big suburban pub with wood-fired pizzas and a kids' area.",
+        price: "$$ · about $20–40 a head",
+        street: "37 Main Street, Burdell",
+        map: "https://www.google.com/maps/search/?api=1&query=North+Shore+Tavern+Burdell",
+      },
+      {
+        name: "Millie J & Co",
+        known: "Coffee, meals and cakes at North Shore Marketplace.",
+        price: "$$ · about $20–40 a head",
+        street: "20–38 Main Street, Burdell",
+        map: "https://www.google.com/maps/search/?api=1&query=Millie+J+%26+Co+North+Shore",
+      },
+    ],
   },
 ];
 
@@ -201,7 +351,7 @@ const FoodDrink = () => (
               mainEntityOfPage: `${SITE}${PATH}`,
               author: { "@type": "Person", name: "Duncan Ross" },
               publisher: { "@type": "Organization", name: "Townsville Guide" },
-              dateModified: "2026-08-07",
+              dateModified: "2026-11-30",
             },
             {
               "@type": "BreadcrumbList",
@@ -258,12 +408,12 @@ const FoodDrink = () => (
         <ul className="space-y-2 text-muted-foreground leading-relaxed list-disc pl-5">
           <li>
             <strong className="text-foreground">Dinner:</strong> Palmer Street in South Townsville is
-            the most concentrated restaurant precinct. JAM Restaurant and A Touch of Salt are both
-            on it.
+            the most concentrated restaurant precinct, with JAM Corner and Cactus Jack's both on
+            it.
           </li>
           <li>
             <strong className="text-foreground">Breakfast and coffee:</strong> the CBD and North Ward
-            have the widest choice, such as Hoi Polloi in the CBD.
+            have the widest choice, such as The Balcony in the CBD.
           </li>
           <li>
             <strong className="text-foreground">Waterfront meals:</strong> The Strand, including C
@@ -278,9 +428,49 @@ const FoodDrink = () => (
 
       <GuideQuickFacts className="mb-10" />
 
+      {/* Named venues by area */}
+      <section className="mb-12" aria-labelledby="where-to-eat">
+        <h2 id="where-to-eat" className="text-2xl font-bold mb-2">Where to eat</h2>
+        <p className="text-muted-foreground mb-2">
+          Checked 30 November 2026: each place below was listed as trading. This is a spread across
+          areas and budgets, not a ranking.
+        </p>
+        <p className="text-sm text-muted-foreground mb-6">
+          Price guide: $$ is roughly mid-range and $$$ a bigger night out. The per-head ranges are what
+          Google users report, so treat them as a guide and check the menu.
+        </p>
+        <div className="space-y-10">
+          {VENUE_AREAS.map(({ area, id, venues }) => (
+            <div key={id}>
+              <h3 id={id} className="text-xl font-semibold mb-4">{area}</h3>
+              <div className="grid gap-4 sm:grid-cols-2">
+                {venues.map((v) => (
+                  <article key={v.name} className="rounded-xl border bg-card overflow-hidden">
+                    {"image" in v && v.image && (
+                      <img src={v.image} alt={`${v.name} in Townsville`} loading="lazy" className="w-full h-40 object-cover" />
+                    )}
+                    <div className="p-5">
+                      <h4 className="font-semibold text-foreground">{v.name}</h4>
+                      <p className="text-xs font-medium text-primary mt-1">{v.price}</p>
+                      <p className="text-sm text-muted-foreground mt-2">{v.known}</p>
+                      <p className="text-xs text-muted-foreground mt-3 flex items-center gap-1">
+                        <MapPin className="w-3 h-3 shrink-0" aria-hidden="true" /> {v.street}
+                      </p>
+                      <a href={v.map} target="_blank" rel="noopener noreferrer" className="text-sm text-primary hover:underline mt-2 inline-block">
+                        View on map
+                      </a>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* Where should you eat */}
       <section className="mb-12">
-        <h2 className="text-2xl font-bold mb-2">Where should you eat in Townsville?</h2>
+        <h2 className="text-2xl font-bold mb-2">Which area suits your meal?</h2>
         <p className="text-muted-foreground mb-6">
           Four broad areas cover almost every visitor meal. Pick by what you are already doing that
           day.
@@ -589,52 +779,12 @@ const FoodDrink = () => (
         <LocalInsightCard title="Where Duncan Actually Goes">
           <p>
             Not a ranked "best of" list — just two places Duncan and his family genuinely use.
-            Twin Cities Hotel is one he considers very good value, and his kids enjoy it. Tony's
+            Twin City Hotel is one he considers very good value, and his kids enjoy it. Tony's
             Pizza is another he genuinely orders from and recommends. There are plenty of other
-            good options across the city — see the examples below for a wider spread — but these
+            good options across the city — see Where to eat above for a wider spread — but these
             are the two he would mention if you asked him directly.
           </p>
         </LocalInsightCard>
-      </section>
-
-      {/* Venue examples */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-bold mb-2">A few current examples</h2>
-        <p className="text-muted-foreground mb-6">
-          A small cross-section rather than a ranking — one or two per category, so you have a
-          starting point in each area. Hours, menus and operators change, so check the venue directly
-          before travelling.
-        </p>
-        <div className="grid gap-5 sm:grid-cols-2">
-          {EXAMPLES.map((v) => (
-            <div key={v.name} className="rounded-xl border bg-card overflow-hidden">
-              {v.image && (
-                <img
-                  src={v.image}
-                  alt={`${v.name} in Townsville`}
-                  loading="lazy"
-                  className="w-full h-40 object-cover"
-                />
-              )}
-              <div className="p-5">
-                <h3 className="font-semibold text-foreground">{v.name}</h3>
-                <p className="text-xs uppercase tracking-wide text-primary mt-1">{v.category}</p>
-                <p className="text-sm text-muted-foreground mt-2">{v.text}</p>
-                <p className="text-xs text-muted-foreground mt-3 flex items-center gap-1">
-                  <MapPin className="w-3 h-3" aria-hidden="true" /> {v.area}
-                </p>
-                <a
-                  href={v.map}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-sm text-primary hover:underline mt-2 inline-block"
-                >
-                  View on map
-                </a>
-              </div>
-            </div>
-          ))}
-        </div>
       </section>
 
       {/* Dietary */}
