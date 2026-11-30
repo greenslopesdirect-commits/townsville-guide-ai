@@ -114,10 +114,22 @@ const Footer = () => {
               <li><Link to="/first-time-in-townsville" className="hover:text-primary transition-colors">First Time in Townsville</Link></li>
               <li><Link to="/guides/magnetic-island-day-trip" className="hover:text-primary transition-colors">Magnetic Island Day Trip</Link></li>
               <li><Link to="/guides/magnetic-island-ferry" className="hover:text-primary transition-colors">Magnetic Island Ferry</Link></li>
+              <li><Link to="/guides/forts-walk-magnetic-island" className="hover:text-primary transition-colors">Forts Walk</Link></li>
               <li><Link to="/cowboys-stadium-guide" className="hover:text-primary transition-colors">Cowboys Game Day</Link></li>
               <li><Link to="/north-shore-townsville" className="hover:text-primary transition-colors">North Shore Guide</Link></li>
               <li><Link to="/moving-to-townsville" className="hover:text-primary transition-colors">Moving to Townsville Guide</Link></li>
               <li><Link to="/suburbs" className="hover:text-primary transition-colors">Suburbs Guide</Link></li>
+              <li><Link to="/guides/paluma-day-trip" className="hover:text-primary transition-colors">Paluma Day Trip</Link></li>
+              <li><Link to="/guides/walking-castle-hill" className="hover:text-primary transition-colors">Walking Castle Hill</Link></li>
+              <li><Link to="/riverway" className="hover:text-primary transition-colors">Riverway</Link></li>
+              <li><Link to="/jezzine-barracks" className="hover:text-primary transition-colors">Jezzine Barracks</Link></li>
+              <li><Link to="/bushland-beach" className="hover:text-primary transition-colors">Bushland Beach</Link></li>
+              <li><Link to="/guides/free-things" className="hover:text-primary transition-colors">Free Things to Do</Link></li>
+              <li><Link to="/townsville-in-one-day" className="hover:text-primary transition-colors">Townsville in One Day</Link></li>
+              <li><Link to="/townsville-without-a-car" className="hover:text-primary transition-colors">Townsville Without a Car</Link></li>
+              <li><Link to="/weekend-cost-calculator" className="hover:text-primary transition-colors">Weekend Cost Calculator</Link></li>
+              <li><Link to="/reef-hq-townsville" className="hover:text-primary transition-colors">Reef HQ Townsville</Link></li>
+              <li><Link to="/history" className="hover:text-primary transition-colors">History</Link></li>
               <li><Link to="/advertise" className="hover:text-primary transition-colors">Partner With Us</Link></li>
             </ul>
           </div>

@@ -216,11 +216,8 @@ const MagneticIslandDayTrip = () => {
               <p className="mb-2">
                 Ferry fares, timetables, terminal parking, island buses, road access and
                 walking-track conditions can change. Check the passenger ferry, vehicle ferry,
-                Translink and Queensland Parks information before travelling.{" "}
-                <Link to="/guides/magnetic-island-ferry" className="text-primary hover:underline">
-                  Read the complete Magnetic Island ferry guide
-                </Link>
-                .
+                Translink and Queensland Parks information before travelling. The Magnetic Island
+                ferry guide covers both ferry services.
               </p>
               <ul className="list-disc pl-5 space-y-1">
                 <li>
@@ -368,11 +365,8 @@ const MagneticIslandDayTrip = () => {
               <Link to="/townsville-airport" className="text-primary hover:underline">
                 Townsville Airport
               </Link>{" "}
-              guide. For terminals, crossing times, parking and booking detail,{" "}
-              <Link to="/guides/magnetic-island-ferry" className="text-primary hover:underline">
-                read the complete Magnetic Island ferry guide
-              </Link>
-              .
+              guide. For terminals, crossing times, parking and booking detail,
+              see the Magnetic Island ferry guide.
             </p>
           </section>
 
@@ -426,11 +420,7 @@ const MagneticIslandDayTrip = () => {
             </p>
             <p className="text-muted-foreground leading-relaxed">
               The vehicle ferry uses a different Townsville terminal and takes longer than the
-              passenger ferry —{" "}
-              <Link to="/guides/magnetic-island-ferry" className="text-primary hover:underline">
-                read the complete Magnetic Island ferry guide
-              </Link>{" "}
-              before booking.
+              passenger ferry, so check the Magnetic Island ferry guide before booking.
             </p>
           </section>
 
@@ -998,10 +988,8 @@ const MagneticIslandDayTrip = () => {
               <li>Do not assume alternative transport will be immediately available.</li>
             </ul>
             <p className="text-muted-foreground leading-relaxed">
-              <Link to="/guides/magnetic-island-ferry" className="text-primary hover:underline">
-                Read the complete Magnetic Island ferry guide
-              </Link>{" "}
-              for return-planning detail and operator timetable links.
+              The Magnetic Island ferry guide has more return-planning detail and operator timetable
+              links.
             </p>
           </section>
 

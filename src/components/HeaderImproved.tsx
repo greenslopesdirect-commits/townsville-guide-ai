@@ -33,6 +33,9 @@ const NAV_GROUPS: NavGroup[] = [
       { to: "/nature", label: "Nature & Walks" },
       { to: "/shopping", label: "Shopping" },
       { to: "/history", label: "History" },
+      { to: "/the-strand", label: "The Strand" },
+      { to: "/riverway", label: "Riverway" },
+      { to: "/guides/walking-castle-hill", label: "Walking Castle Hill" },
     ],
   },
   {
@@ -42,6 +45,7 @@ const NAV_GROUPS: NavGroup[] = [
       { to: "/first-time-in-townsville", label: "First Time Visitors" },
       { to: "/accommodation", label: "Accommodation" },
       { to: "/accessible-townsville", label: "Accessibility Guide" },
+      { to: "/guides/stinger-safety", label: "Stinger Safety" },
     ],
   },
   {
