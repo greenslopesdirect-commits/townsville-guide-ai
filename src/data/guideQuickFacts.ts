@@ -475,7 +475,7 @@ export const QUICK_FACTS_BY_PATH: Record<string, QuickFacts> = {
     timeNeeded: "Allow extra time for parking, check-in, boarding and the return journey",
     cost: "Passenger ferry adult return $44 plus a $2 fuel levy; walk-on with Magnetic Island Ferries $37 return; car from $276 return (checked November 2026)",
     journeyTime:
-      "Passenger ferry about 20 minutes; vehicle ferry around 35\u201340 minutes",
+      "Passenger ferry about 20 minutes; vehicle ferry around 40 minutes",
     carNeeded:
       "No \u2014 use the passenger ferry and island transport, or book the vehicle ferry when taking a car",
     parking:

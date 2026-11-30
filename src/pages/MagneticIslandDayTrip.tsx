@@ -35,9 +35,9 @@ import {
 const SITE = "https://www.townsvilleguide.com.au";
 const PAGE_PATH = "/guides/magnetic-island-day-trip";
 const PAGE_URL = `${SITE}${PAGE_PATH}`;
-const PAGE_TITLE = "Is Magnetic Island Worth a Day Trip? A Local's Plan from Townsville";
+const PAGE_TITLE = "Is Magnetic Island Worth a Day Trip from Townsville? Yes";
 const PAGE_DESCRIPTION =
-  "Yes, for most visitors: one day covers two or three bays and a walk. Ferry times, bus and car options, and when to stay overnight instead.";
+  "Yes, for most visitors. It's a 20-minute ferry, and one day covers two or three bays and a walk. Here's the plan, and when to stay overnight instead.";
 const LAST_UPDATED = "21 November 2026";
 
 const SEALINK = "https://www.sealink.com.au/magnetic-island/ferry-information";

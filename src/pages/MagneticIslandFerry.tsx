@@ -30,17 +30,18 @@ import {
 const SITE = "https://www.townsvilleguide.com.au";
 const PAGE_PATH = "/guides/magnetic-island-ferry";
 const PAGE_URL = `${SITE}${PAGE_PATH}`;
-const PAGE_TITLE = "Magnetic Island Ferry: Times, Fares & Car Ferry Guide";
+const PAGE_TITLE = "Magnetic Island Ferry: Timetable, Fares & Terminal Guide";
 const PAGE_DESCRIPTION =
-  "Magnetic Island ferry guide: SeaLink passenger ferry (20 min, up to 17 trips a day) and the Ross Street car ferry. Times and fares checked November 2026.";
-const LAST_UPDATED = "21 November 2026";
-const CHECKED = "Checked November 2026";
+  "Magnetic Island ferry timetable, fares and terminals: the 20-minute passenger ferry from Breakwater and the Ross Street car ferry from South Townsville.";
+const LAST_UPDATED = "30 November 2026";
+const CHECKED = "Checked 30 November 2026";
 
 const SEALINK = "https://www.sealink.com.au/magnetic-island/ferry-information";
 const SEALINK_TIMETABLE = "https://www.sealink.com.au/magnetic-island/ferry-information/timetable";
 const SEALINK_FARES = "https://www.sealink.com.au/magnetic-island/ferry-information/magnetic-island-ferry-fares/";
 const SEALINK_STATUS = "https://www.sealink.com.au/magnetic-island/ferry-status/";
 const SEALINK_CONTACT = "https://www.sealink.com.au/magnetic-island/contact-us";
+const SEALINK_POLICIES = "https://www.sealink.com.au/magnetic-island/ferry-information/freight-animal-policies/";
 const KINETIC_BUS = "https://www.wearekinetic.com/au/townsville";
 const MI_FERRIES = "https://www.magneticislandferries.com.au/";
 const MI_FERRIES_TIMETABLE = "https://www.magneticislandferries.com.au/timetable/";
@@ -54,51 +55,27 @@ const BOM = "http://www.bom.gov.au/qld/";
 const FAQS = [
   {
     q: "How much is the ferry to Magnetic Island?",
-    a: "On the SeaLink passenger ferry the standard adult fare is $23.00 one way or $44.00 return, and a child (5–14) is $11.50 one way or $22.00 return. A temporary fuel surcharge of $1 per single trip and $2 per return has applied since 1 June 2026. Magnetic Island Ferries' walk-on adult fare is $18.50 one way or $37 return. A car on the Magnetic Island Ferries vehicle ferry starts from $276 return. Checked November 2026; confirm on the operators' fare pages.",
+    a: "On the SeaLink passenger ferry an adult ticket is $23.00 one way or $44.00 return, and a child (5–14) is $11.50 one way or $22.00 return, plus a temporary fuel surcharge of $1 per single trip or $2 per return. Walking on the Magnetic Island Ferries car ferry costs $18.50 one way or $37 return for an adult. Standard car fares start from $276 return. Checked 30 November 2026; confirm on the operators' fare pages.",
+  },
+  {
+    q: "How long does the Magnetic Island ferry take?",
+    a: "The SeaLink passenger ferry takes about 20 minutes from Breakwater Terminal to Nelly Bay. The Magnetic Island Ferries car ferry takes around 40 minutes from Ross Street, South Townsville.",
+  },
+  {
+    q: "What time are the first and last ferries to Magnetic Island?",
+    a: "On SeaLink's standard timetable the first passenger ferry leaves Townsville at 5:30am Monday to Saturday and 6:30am on Sunday. The last leaves Townsville at 9:20pm Sunday to Tuesday and 10:30pm Wednesday to Saturday. Public holidays differ. Checked 30 November 2026; check the current timetable for your date.",
+  },
+  {
+    q: "Where does the Magnetic Island ferry leave from in Townsville?",
+    a: "It depends on the ferry. SeaLink passenger ferries leave from Breakwater Terminal on Sir Leslie Thiess Drive. The Magnetic Island Ferries car ferry leaves from 39 Ross Street, South Townsville. Both arrive at Nelly Bay.",
   },
   {
     q: "Do you need to book the Magnetic Island ferry?",
-    a: "Not on the SeaLink passenger ferry. SeaLink says you do not need to pre-book, and tickets are not tied to a departure time, though it suggests arriving at least 20 minutes before departure. A vehicle on the Magnetic Island Ferries car ferry must always be pre-booked, and that operator strongly recommends booking ahead for walk-on passengers in school holidays, long weekends and Christmas.",
+    a: "Not on the SeaLink passenger ferry: tickets are not tied to a departure time, and SeaLink suggests arriving at least 20 minutes early. On the car ferry every vehicle must be pre-booked, and booking ahead is recommended for school holidays, long weekends and Christmas.",
   },
   {
-    q: "How often does the Magnetic Island ferry run?",
-    a: "SeaLink runs up to 17 return services a day, with the first departure from Townsville at 5:30am (Monday to Saturday) and the last at 9:20pm most nights, plus a 10:30pm sailing Wednesday to Saturday. The Magnetic Island Ferries car ferry runs fewer sailings, and times differ by day. Checked November 2026; see each operator's timetable for your date.",
-  },
-  {
-    q: "Which ferry should foot passengers use?",
-    a: "Foot passengers normally use the SeaLink passenger ferry from Breakwater Terminal in Townsville. It is the faster service, with an advertised crossing of approximately 20 minutes to Nelly Bay. Walk-on passengers are also accepted on the vehicle ferry, but that crossing takes longer.",
-  },
-  {
-    q: "Where does the passenger ferry leave from?",
-    a: "The SeaLink passenger ferry departs from Breakwater Terminal in Townsville and arrives at the Nelly Bay ferry terminal on Magnetic Island.",
-  },
-  {
-    q: "Where does the vehicle ferry leave from?",
-    a: "The Magnetic Island Ferries vehicle ferry departs from its terminal on Ross Street in South Townsville (off Palmer Street), which is a different terminal from Breakwater, and arrives at Harbour Drive, Nelly Bay Marina.",
-  },
-  {
-    q: "How long does the ferry to Magnetic Island take?",
-    a: "It depends on the service. The SeaLink passenger ferry takes about 20 minutes, while the Magnetic Island Ferries vehicle ferry takes around 35–40 minutes each way. Conditions and operator schedules can affect actual timings.",
-  },
-  {
-    q: "Do you need to book the vehicle ferry?",
-    a: "Yes. Magnetic Island Ferries states that vehicle bookings are essential, and you should provide accurate vehicle details when booking. Follow the arrival and boarding time shown in your current booking confirmation.",
-  },
-  {
-    q: "Can you travel to Magnetic Island without a car?",
-    a: "Yes. Many visitors travel as foot passengers and use island buses, taxis, tours or walking once they arrive. A car mainly adds flexibility for visitors covering several bays, staying overnight or carrying equipment.",
-  },
-  {
-    q: "Is parking available at Breakwater Terminal?",
-    a: "Yes. SeaLink charges $10.50 per 24 hours for a car at Breakwater Terminal (checked November 2026). The car park is lit but not fenced, so vehicles are left at the owner's risk, and SeaLink points to the Metro Quays car park for secure lock-up parking. Rates can change, so check SeaLink's fares page.",
-  },
-  {
-    q: "Can you take a dog or bicycle on the ferry?",
-    a: "Pet and bicycle arrangements vary between operators and services, and may depend on capacity, ticket conditions or advance notice. Confirm current conditions with the relevant operator before booking, and check the rules for the island destinations you plan to visit.",
-  },
-  {
-    q: "What happens if the ferry timetable changes?",
-    a: "Operators may change or cancel departures, particularly in severe weather. Check operator service notices before and during your trip, keep some flexibility in your return plan, and avoid planning around the last possible service.",
+    q: "Can you park at the Magnetic Island ferry terminal?",
+    a: "Yes, at both. Breakwater Terminal charges $10.50 per 24 hours for a car, in a lit but unfenced car park used at your own risk. The Ross Street car park is $9.00 per calendar day, first come, first served. Checked 30 November 2026.",
   },
 ];
 
@@ -138,6 +115,27 @@ const RELATED = [
   { name: "Dog-Friendly Townsville", to: "/dog-friendly" },
   { name: "Beat the Heat", to: "/guides/beat-the-heat" },
   { name: "Rainy Day Activities", to: "/guides/rainy-day-activities" },
+];
+
+/** SeaLink standard timetable. `*` = may not operate on public holidays. */
+const SEALINK_TIMES = [
+  ["Mon–Sat*", "5:30am", "6:00am"],
+  ["Daily*", "6:30am", "7:00am"],
+  ["Mon–Sat", "7:00am", "7:45am"],
+  ["Daily", "7:45am", "8:25am"],
+  ["Daily", "8:45am", "9:30am"],
+  ["Daily", "9:30am", "10:05am"],
+  ["Daily", "10:30am", "11:05am"],
+  ["Daily", "11:40am", "12:15pm"],
+  ["Daily", "1:00pm", "1:35pm"],
+  ["Daily", "2:15pm", "3:00pm"],
+  ["Daily", "3:50pm", "4:30pm"],
+  ["Daily", "4:30pm", "5:10pm"],
+  ["Mon–Fri*", "5:25pm", "6:00pm"],
+  ["Daily", "6:00pm", "6:35pm"],
+  ["Daily", "7:30pm", "8:00pm"],
+  ["Daily", "9:20pm", "10:00pm"],
+  ["Wed–Sat*", "10:30pm", "11:00pm"],
 ];
 
 const ISLAND_TRANSPORT = [
@@ -186,23 +184,23 @@ const AT_A_GLANCE = [
   {
     label: "Departs Townsville",
     passenger: "Breakwater Terminal, Sir Leslie Thiess Drive, Townsville QLD 4810",
-    vehicle: "Ross Street, South Townsville (off Palmer Street) — a different terminal from Breakwater",
+    vehicle: "39 Ross Street, South Townsville (off Palmer Street) — a different terminal from Breakwater",
   },
   { label: "Arrives", passenger: "Nelly Bay", vehicle: "Harbour Drive, Nelly Bay Marina" },
-  { label: "Crossing time", passenger: "About 20 minutes", vehicle: "Around 35–40 minutes each way" },
+  { label: "Crossing time", passenger: "About 20 minutes", vehicle: "Around 40 minutes each way" },
   {
     label: "How often",
     passenger:
-      "Up to 17 return services a day. From Townsville: first 5:30am (Mon–Sat), last 9:20pm most nights, plus 10:30pm Wed–Sat. Some early and late sailings skip public holidays.",
+      "Up to 17 return services a day. From Townsville: first 5:30am Mon–Sat (6:30am Sun), last 9:20pm Sun–Tue and 10:30pm Wed–Sat.",
     vehicle:
-      "Fewer sailings, and times differ by day. In the week of 22–27 November 2026 the live schedule showed 6 departures on the Sunday and 10–11 a day Monday to Friday.",
+      "Fewer sailings, and times differ by day: about every two hours at weekends, roughly hourly on weekdays.",
   },
   {
     label: "Parking",
     passenger:
       "$10.50 per 24 hours for a car. Lit but not fenced, so vehicles are left at your own risk; SeaLink points to the Metro Quays car park for lock-up parking.",
     vehicle:
-      "$9.00 per calendar day, first-come first-served, fenced and CCTV-monitored per the operator. Car park gate hours: Mon–Fri 4:45am–7:30pm, Sat–Sun 6:00am–7:30pm.",
+      "$9.00 per calendar day, first-come first-served, described by the operator as safe and secure. Car park gate hours: Mon–Fri 4:45am–7:30pm, Sat–Sun 6:00am–7:30pm.",
   },
   {
     label: "Do you need to book?",
@@ -241,7 +239,8 @@ const MagneticIslandFerry = () => {
           {JSON.stringify({
             "@context": "https://schema.org",
             "@type": "Article",
-            headline: "Magnetic Island Ferry: Times, Fares & Car Ferry Guide",
+            headline: PAGE_TITLE,
+            dateModified: "2026-11-30",
             description: PAGE_DESCRIPTION,
             author: { "@type": "Person", name: "Duncan Ross" },
             publisher: { "@type": "Organization", name: "Townsville Guide" },
@@ -282,23 +281,25 @@ const MagneticIslandFerry = () => {
           {/* 1. Hero */}
           <header className="space-y-4">
             <h1 className="text-3xl md:text-5xl font-bold text-foreground">
-              Magnetic Island Ferry from Townsville: Terminals, Timetables &amp; Fares
+              Magnetic Island Ferry from Townsville
             </h1>
             <p className="text-lg text-muted-foreground leading-relaxed">
-              Two different ferry services connect Townsville with Magnetic Island. SeaLink
-              operates the faster passenger ferry from Breakwater Terminal, while Magnetic Island
-              Ferries carries vehicles from Ross Street in South Townsville. Choosing the correct
-              ferry and terminal is the most important part of planning the trip. The passenger
-              ferry takes approximately 20 minutes and the vehicle ferry approximately 40 minutes.
-              Current timetables are on the operators' sites:{" "}
-              <ExternalLink href={SEALINK_TIMETABLE}>SeaLink timetable</ExternalLink> and{" "}
-              <ExternalLink href={MI_FERRIES_TIMETABLE}>Magnetic Island Ferries timetable</ExternalLink>.
+              Two ferries cross from Townsville to Magnetic Island, from two different terminals.
+              Walking on? Take the SeaLink passenger ferry from Breakwater Terminal: about 20
+              minutes to Nelly Bay. Taking the car? Magnetic Island Ferries leaves from Ross
+              Street in South Townsville: around 40 minutes, and the vehicle must be booked.
             </p>
             <p className="text-muted-foreground leading-relaxed">
-              Fares, timetables, parking charges and boarding requirements can change, so use this
-              guide to understand the options and then confirm the latest details with the relevant
-              operator.
-              For ideas once you arrive, see our guide to <Link to="/things-to-do" className="text-primary hover:underline">things to do in Townsville</Link>.
+              Below are the timetable, fares, parking and what to do when you step off. Planning
+              the island part of the day? See our{" "}
+              <Link to="/guides/magnetic-island-day-trip" className="text-primary hover:underline">
+                Magnetic Island day trip plan
+              </Link>{" "}
+              and the{" "}
+              <Link to="/guides/forts-walk-magnetic-island" className="text-primary hover:underline">
+                Forts Walk guide
+              </Link>
+              .
             </p>
             <p className="text-sm text-muted-foreground">Updated {LAST_UPDATED}</p>
             <img
@@ -378,6 +379,56 @@ const MagneticIslandFerry = () => {
             </AlertDescription>
           </Alert>
 
+          {/* Timetable summary */}
+          <section className="space-y-4" aria-labelledby="timetable">
+            <h2 id="timetable" className="text-2xl md:text-3xl font-bold text-foreground flex items-center gap-2">
+              <Clock className="w-6 h-6 text-primary" aria-hidden="true" />
+              Magnetic Island Ferry Timetable
+            </h2>
+            <p className="text-muted-foreground leading-relaxed">
+              This is SeaLink's standard passenger timetable between Breakwater Terminal and Nelly
+              Bay. {CHECKED}. Times can change without notice, so{" "}
+              <ExternalLink href={SEALINK_TIMETABLE}>check the current timetable</ExternalLink> before
+              you travel.
+            </p>
+            <div className="overflow-x-auto rounded-xl border border-border bg-card">
+              <Table>
+                <TableHeader>
+                  <TableRow className="bg-muted/50">
+                    <TableHead className="font-semibold text-foreground">Days</TableHead>
+                    <TableHead className="font-semibold text-foreground">Leaves Townsville</TableHead>
+                    <TableHead className="font-semibold text-foreground">Leaves Magnetic Island</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {SEALINK_TIMES.map(([days, out, back]) => (
+                    <TableRow key={out}>
+                      <TableCell className="font-medium text-foreground">{days}</TableCell>
+                      <TableCell className="text-muted-foreground">{out}</TableCell>
+                      <TableCell className="text-muted-foreground">{back}</TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </div>
+            <p className="text-sm text-muted-foreground">
+              * May not operate on public holidays. Christmas Day, Boxing Day (26 and 28 December
+              2026) and New Year's Day 2027 run special timetables, listed on SeaLink's timetable
+              page. On Christmas Day there are only five sailings each way, the last leaving the
+              island at 4:30pm.
+            </p>
+            <h3 className="text-xl font-semibold text-foreground">Car ferry sailings</h3>
+            <p className="text-muted-foreground leading-relaxed">
+              Magnetic Island Ferries publishes a live schedule rather than a fixed timetable. When
+              we checked on 30 November 2026, the weekend of 5–6 December showed six sailings each
+              way: from Townsville every two hours from 7am to 5pm, and from the island every two
+              hours from 8am to 6pm. Weekdays from 30 November to 9 December had more, mostly hourly, from 5am out
+              of Townsville and until 6pm from the island.{" "}
+              <ExternalLink href={MI_FERRIES_TIMETABLE}>Check the current car ferry schedule</ExternalLink>{" "}
+              for your date.
+            </p>
+          </section>
+
           {/* 3. Quick comparison */}
           <section className="space-y-4" aria-labelledby="comparison">
             <h2
@@ -445,28 +496,12 @@ const MagneticIslandFerry = () => {
               SeaLink Passenger Ferry
             </h2>
             <p className="text-muted-foreground leading-relaxed">
-              The SeaLink passenger ferry is the faster option for foot passengers. It leaves from
-              Breakwater Terminal in Townsville, the crossing is advertised as approximately 20
-              minutes, and it arrives at the Nelly Bay ferry terminal on Magnetic Island. Services
-              operate throughout the day, but schedules vary by day and season.
+              The SeaLink passenger ferry is the one most day-trippers want. It leaves from
+              Breakwater Terminal, takes about 20 minutes and arrives at the Nelly Bay ferry
+              terminal. Tickets are not tied to a departure time, so you can catch whichever
+              sailing suits you and stay out longer if the afternoon is too good to leave. Toilets
+              are on board and at both terminals. SeaLink's phone number is 1300 624 443.
             </p>
-            <p className="text-muted-foreground leading-relaxed">
-              Booking online may save time at the terminal and helps you plan the day around a
-              specific departure. Choose your return service before finalising the island itinerary
-              rather than deciding once you are on the island.
-            </p>
-            <p className="text-muted-foreground leading-relaxed">Before travelling, check:</p>
-            <Bullets
-              items={[
-                "The current timetable for your travel date",
-                "Ticket conditions, including changes and refunds",
-                "Luggage policy",
-                "Bicycle policy",
-                "Pet policy",
-                "Accessibility arrangements",
-                "Any current service notices",
-              ]}
-            />
             <div className="flex flex-wrap gap-3">
               <Button asChild variant="outline" size="sm">
                 <a href={SEALINK} target="_blank" rel="noopener noreferrer">
@@ -491,27 +526,17 @@ const MagneticIslandFerry = () => {
               Breakwater Terminal in Townsville
             </h2>
             <p className="text-muted-foreground leading-relaxed">
-              Breakwater Terminal (Sir Leslie Thiess Drive) is the SeaLink
-              passenger-ferry terminal, and it is a separate location from the Ross Street
-              vehicle-ferry terminal in South Townsville. Do not assume the two are
-              interchangeable.
+              Breakwater Terminal is on Sir Leslie Thiess Drive, Townsville QLD 4810. It is not
+              the car ferry terminal, which is across Ross Creek in South Townsville.
             </p>
             <Bullets
               items={[
-                "Paid parking is available at the terminal; SeaLink says the car park is lit but not fenced, so vehicles are left at their owner's risk",
-                "For secure lock-up parking, SeaLink points to the Metro Quays car park, a 20-minute walk through the city or a public bus ride away",
-                "SeaLink advises arriving 15 to 20 minutes before departure to park, buy a ticket and board",
-                "Luggage lockers can be hired inside the terminal, but only while it is open",
-                "Taxis and rideshare can be a practical alternative to parking",
-                "Allow enough time to park, walk to the terminal and board",
-                "From Townsville Airport it is a short taxi ride, and Townsville City Shuttle runs a booked service; arrange it ahead",
+                "Townsville ticket office: 6am–6pm Monday to Saturday, 6am–4:30pm Sunday, 6:45am–4:30pm public holidays; outside those hours buy online or on board",
+                "Boarding starts about 15 minutes before departure; SeaLink recommends arriving at least 20 minutes early",
+                "Card-operated luggage lockers are inside the terminal, available during opening hours",
+                "From Townsville Airport it is about a 10 to 15 minute taxi ride, or book Townsville City Shuttle ahead",
               ]}
             />
-            <p className="text-muted-foreground leading-relaxed">
-              Check SeaLink's current parking information because daily rates and conditions may
-              change. Parking arrangements, security and monitoring are matters for the operator, so
-              treat their current information as the authority.
-            </p>
             <div className="flex flex-wrap gap-4">
               <Link to="/townsville-airport" className="text-primary font-medium hover:underline">
                 Townsville Airport guide →
@@ -532,18 +557,17 @@ const MagneticIslandFerry = () => {
               Magnetic Island Vehicle Ferry
             </h2>
             <p className="text-muted-foreground leading-relaxed">
-              Magnetic Island Ferries operates the vehicle service from Ross Street in South
-              Townsville (off Palmer Street). This is the service to use when taking a car or other
-              vehicle across, and the crossing takes around 35–40 minutes to Harbour Drive at the
-              Nelly Bay Marina.
+              Magnetic Island Ferries runs the vehicle service from 39 Ross Street, South
+              Townsville (off Palmer Street). The crossing takes around 40 minutes to Harbour
+              Drive at the Nelly Bay Marina. The Townsville office is open 6:30am–5pm daily.
             </p>
             <Bullets
               items={[
-                "Every vehicle must be pre-booked, according to the operator",
+                "Every vehicle must be pre-booked; a walk-on ticket does not let you bring a vehicle aboard",
                 "Walk-on passengers are also accepted",
-                "Provide accurate vehicle information when booking",
-                "Larger vehicles, trailers and unusual vehicle types may require additional arrangements",
-                "Check the operator's current boarding instructions rather than relying on a fixed cut-off time",
+                "Cars, motorbikes, caravans, trailers and larger vehicles can be booked; a trailer, caravan or boat is charged as an extra",
+                "Declare fittings such as a tow bar, bike rack, roof box or bull bar, because they can move you into a higher fare category",
+                "Your booking confirmation includes a QR code, which is your ticket",
               ]}
             />
             <div className="flex flex-wrap gap-3">
@@ -625,23 +649,17 @@ const MagneticIslandFerry = () => {
               className="text-2xl md:text-3xl font-bold text-foreground flex items-center gap-2"
             >
               <Ticket className="w-6 h-6 text-primary" aria-hidden="true" />
-              Booking and Boarding
+              Booking Tips
             </h2>
             <Bullets
               items={[
-                "Vehicle passengers should book in advance",
-                "SeaLink passenger-ferry tickets are not tied to a departure time and you do not need to pre-book, though online tickets save queuing",
-                "Car-ferry walk-on passengers should book ahead in school holidays, long weekends and Christmas",
-                "Busy weekends, school holidays and events may increase demand",
-                "Arrive early enough for parking, ticketing and boarding",
-                "Boarding instructions differ between the two operators",
-                "Check booking-reference and identification requirements before you leave",
-                "A missed service can affect the entire island itinerary",
+                "Foot passengers do not need to pre-book SeaLink, but buying online or in the app saves queuing; the adult return is cheaper in the app",
+                "Book the car ferry both ways before you book island accommodation in school holidays, long weekends or over Christmas",
+                "Booking or changing a car ferry trip online has no service fee; a $15 fee applies when the operator's team does it for you",
+                "Car ferry bookings cannot be edited within 30 minutes of departure, and cancelling that late gets no refund or credit",
+                "Compare sailings before you choose: the car ferry price can differ from one departure to the next",
               ]}
             />
-            <p className="text-muted-foreground leading-relaxed">
-              Follow the arrival and boarding time shown in the current booking confirmation.
-            </p>
           </section>
 
           {/* 10. Fares */}
@@ -654,7 +672,7 @@ const MagneticIslandFerry = () => {
               Ferry Fares
             </h2>
             <p className="text-sm text-muted-foreground">{CHECKED}. Fares changed on 1 February 2026 and can change again, so confirm on the operator's page before you travel.</p>
-            <h3 className="text-xl font-semibold text-foreground">SeaLink passenger ferry</h3>
+            <h3 className="text-xl font-semibold text-foreground">SeaLink passenger ferry fares</h3>
             <div className="overflow-x-auto rounded-xl border border-border bg-card">
               <Table>
                 <TableHeader>
@@ -678,6 +696,7 @@ const MagneticIslandFerry = () => {
             <p className="text-sm text-muted-foreground">
               A temporary fuel surcharge applies from 1 June 2026: $1.00 per single trip, $2.00 per return and $4.00 per family ticket
               (<ExternalLink href={SEALINK_FUEL_LEVY}>SeaLink fuel levy page</ExternalLink>). Standard tickets are valid for six months from first travel.
+              Regulars can buy a 10-trip flexi ticket ($140 adult, plus the surcharge).
             </p>
             <h3 className="text-xl font-semibold text-foreground">Magnetic Island Ferries walk-on passengers</h3>
             <div className="overflow-x-auto rounded-xl border border-border bg-card">
@@ -775,34 +794,39 @@ const MagneticIslandFerry = () => {
             <div className="grid gap-4 md:grid-cols-2">
               <Card className="h-full">
                 <CardHeader>
-                  <CardTitle className="text-lg">Breakwater Terminal</CardTitle>
+                  <CardTitle className="text-lg">Breakwater Terminal (passenger ferry)</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <Bullets
                     items={[
-                      "Paid passenger parking is available",
-                      "Check current rates and conditions with SeaLink",
-                      "Allow walking time between your vehicle and the terminal",
-                      "Do not rely on alternative city parking without checking current restrictions",
+                      "Car: $10.50 per 24 hours",
+                      "Motorhome: $15.50; car with trailer or caravan: $19.00 per 24 hours",
+                      "Lit but not fenced, so vehicles are left at your own risk",
+                      "For lock-up parking SeaLink points to Metro Quays car park, a public bus ride or 20-minute walk away",
                     ]}
                   />
                 </CardContent>
               </Card>
               <Card className="h-full">
                 <CardHeader>
-                  <CardTitle className="text-lg">Ross Street vehicle-ferry terminal</CardTitle>
+                  <CardTitle className="text-lg">Ross Street (car ferry terminal)</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <Bullets
                     items={[
-                      "Visitors taking a vehicle will normally board with it",
-                      "Walk-on customers should check parking arrangements directly with Magnetic Island Ferries",
-                      "Do not assume Breakwater Terminal parking is suitable for a Ross Street departure",
+                      "$9.00 per calendar day or part of a day; pay at the office",
+                      "First come, first served, with very limited room for caravans and trailers",
+                      "Gates: Monday to Friday 4:45am–7:30pm; weekends and public holidays 6am–7:30pm",
+                      "Handy if you are walking on the car ferry and leaving your car in town",
                     ]}
                   />
                 </CardContent>
               </Card>
             </div>
+            <p className="text-sm text-muted-foreground">
+              {CHECKED}: <ExternalLink href={SEALINK_FARES}>SeaLink parking rates</ExternalLink> ·{" "}
+              <ExternalLink href={MI_FERRIES_PARKING}>Ross Street location and parking</ExternalLink>
+            </p>
           </section>
 
           {/* 13. Arriving at Nelly Bay */}
@@ -823,8 +847,8 @@ const MagneticIslandFerry = () => {
               items={[
                 "A local bus links the island's four main bays and connects with the ferries (Kinetic runs the Magnetic Island bus)",
                 "Bikes, scooters and hire cars are available on the island; book ahead in busy periods",
-                "Know your first destination before you arrive",
-                "Plan island transport and ferry times together, not separately",
+                "SeaLink's Nelly Bay ticket office opens 7:30am–4pm Monday to Saturday and 8:15am–2:30pm Sunday",
+                "With one day, pick your first stop before you land: the Forts Walk is best early, before the heat",
               ]}
             />
             <div className="flex flex-wrap gap-4">
@@ -834,8 +858,11 @@ const MagneticIslandFerry = () => {
               >
                 Magnetic Island Day Trip →
               </Link>
-              <Link to="/townsville-without-a-car" className="text-primary font-medium hover:underline">
-                Townsville Without a Car →
+              <Link
+                to="/guides/forts-walk-magnetic-island"
+                className="text-primary font-medium hover:underline"
+              >
+                Forts Walk on Magnetic Island →
               </Link>
             </div>
           </section>
@@ -896,23 +923,12 @@ const MagneticIslandFerry = () => {
               Luggage and Equipment
             </h2>
             <p className="text-muted-foreground leading-relaxed">
-              Check the operator's current rules for:
-            </p>
-            <Bullets
-              items={[
-                "Suitcases",
-                "Bulky items",
-                "Prams",
-                "Wheelchairs and mobility aids",
-                "Bicycles",
-                "Surfboards and other sporting equipment",
-                "Dangerous goods",
-                "Vehicle loads",
-              ]}
-            />
-            <p className="text-muted-foreground leading-relaxed">
-              Contact the operator before travelling with oversized, unusual or essential mobility
-              equipment.
+              On SeaLink, carry only what you can take aboard in one trip. Each piece should be no
+              more than 20kg and about 100 × 50 × 40cm. Prams and mobility aids are allowed in
+              addition to luggage, and one space per sailing is set aside for a registered mobility
+              scooter. Gas bottles, scuba tanks and fuel cannot be carried.{" "}
+              <ExternalLink href={SEALINK_POLICIES}>SeaLink travel policies</ExternalLink>. Ask the car
+              ferry operator directly about unusual loads.
             </p>
           </section>
 
@@ -927,10 +943,10 @@ const MagneticIslandFerry = () => {
             </h2>
             <Bullets
               items={[
-                "Bicycles and e-bikes may be accepted subject to operator rules, capacity and ticket conditions",
-                "Check whether advance notice or an additional fare applies",
-                "Consider the island's hills, heat, roads and distances between bays",
-                "A bicycle is not automatically an easy alternative to using a car or the bus",
+                "SeaLink carries bikes, e-bikes and scooters as carry-on items on the outer decks, only if there is deck space",
+                "Limits are 30kg and 180 × 50 × 130cm; bicycle trailers are not permitted",
+                "Electric bikes and scooters must be switched off aboard, and cannot be charged on SeaLink vessels or terminals",
+                "Think about the island's hills and the heat before choosing a bike over the bus",
               ]}
             />
           </section>

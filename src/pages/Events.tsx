@@ -6,7 +6,7 @@ import FoundingPartnerCTA from "@/components/FoundingPartnerCTA";
 import ThisWeekendInTownsville from "@/components/ThisWeekendInTownsville";
 import SuggestEventForm from "@/components/SuggestEventForm";
 import { getEventsSeo } from "@/lib/eventsSeo";
-import { formatUpdatedOn } from "@/data/thisWeekend";
+import { UPDATED_ON } from "@/data/thisWeekend";
 import { Button } from "@/components/ui/button";
 import {
   Accordion,
@@ -37,89 +37,7 @@ const PATH = "/events";
 /** Official council events calendar — the authoritative source for current listings. */
 const WHATS_ON_URL = "https://whatson.townsville.qld.gov.au/";
 
-/** Weekend of Fri 4–Sun 6 December 2026, in date order. */
-const WEEKEND_EVENTS = [
-  {
-    day: "Friday 4 December",
-    items: [
-      {
-        name: "Strand Night Markets",
-        time: "Fri 4 Dec, 5pm–9:30pm",
-        venue: "Strand Park, 37–43 The Strand, North Ward",
-        description: "Free monthly night market on the waterfront with food, crafts and local stalls.",
-        link: "https://whatson.townsville.qld.gov.au/events/strand-night-markets",
-      },
-      {
-        name: "Stable in the City",
-        time: "Thu 3 – Sat 5 Dec, 5:30pm–9pm",
-        venue: "Four CBD hubs, starting at YWAM Youth Precinct, 312 Walker Street",
-        description: "A free Christmas trail through the city, with a nativity story, activities and a free shuttle between hubs.",
-        link: "https://stablenq.com.au/stable-in-the-city",
-      },
-      {
-        name: "Community Christmas Market",
-        time: "Mon 30 Nov – Sun 13 Dec; Fri 9am–4:30pm, Sat 9am–12pm, Sun 8am–1pm",
-        venue: "280 Flinders Street (Northtown Building), Townsville City",
-        description: "A pop-up Christmas market of local makers and small businesses in the CBD.",
-        link: "https://www.togethertownsville.com.au/community-events/",
-      },
-    ],
-  },
-  {
-    day: "Saturday 5 December",
-    items: [
-      {
-        name: "Townsville Fire v Adelaide Lightning",
-        time: "Sat 5 Dec, 6pm",
-        venue: "Townsville Entertainment and Convention Centre",
-        description: "The reigning champions host Adelaide in a WNBL home game.",
-        link: "https://www.the-ville.com.au/whats-on/townsville-fire-26-27-season/",
-      },
-      {
-        name: "Giant Christmas Party",
-        time: "Sat 5 Dec, 7pm–12am",
-        venue: "The Pavilion, The Ville Resort-Casino",
-        description: "Christmas dinner and dessert buffet with drinks package and live entertainment from Trent Bell; $199, 18+.",
-        link: "https://www.the-ville.com.au/whats-on/giant-christmas-party/",
-      },
-    ],
-  },
-  {
-    day: "Sunday 6 December",
-    items: [
-      {
-        name: "Willows Rotary Markets",
-        time: "Sun 6 Dec, 7:30am–11:30am",
-        venue: "Willows Shopping Centre carpark, Kirwan",
-        description: "Weekly Rotary market with fresh produce and stalls.",
-        link: "https://townsville.qld.gov.au/about-townsville/shopping-and-markets",
-      },
-      {
-        name: "Cotters Market",
-        time: "Sun 6 Dec, 8:30am–1pm",
-        venue: "Flinders Street, Townsville City",
-        description: "Townsville's weekly city market with produce, food and handmade goods.",
-        link: "https://townsville.qld.gov.au/about-townsville/shopping-and-markets",
-      },
-      {
-        name: "Magnetic Island Markets",
-        time: "Sun 6 Dec, 9am–2pm",
-        venue: "Horseshoe Bay foreshore, Magnetic Island",
-        description: "Weekly beachside market at Horseshoe Bay.",
-        link: "https://whatson.townsville.qld.gov.au/events/magnetic-island-markets",
-      },
-      {
-        name: "Carols by Candlelight",
-        time: "Sun 6 Dec, 4pm–8pm",
-        venue: "Riverway Complex, 20 Village Boulevard, Thuringowa Central",
-        description: "The council's free family carols night by the river.",
-        link: "https://whatson.townsville.qld.gov.au/events/carols-by-candlelight",
-      },
-    ],
-  },
-];
-
-// Names the current weekend while thisWeekend.ts is up to date; generic wording otherwise.
+// The description names the weekend while thisWeekend.ts is up to date; generic wording otherwise.
 const { title: TITLE, description: DESCRIPTION } = getEventsSeo();
 
 const EVENT_TYPES = [
@@ -269,7 +187,7 @@ const faqs = [
   },
   {
     q: "Where can I see what's on in Townsville now?",
-    a: "The official What's On Townsville calendar is the authoritative source for current dates, times, venues and newly announced events. This page explains the event scene and how to plan around it; the calendar tells you exactly what is on while you are here.",
+    a: "The weekend list at the top of this page is updated weekly. For other dates and newly announced events, the official What's On Townsville calendar is the authoritative source for times and venues.",
   },
   {
     q: "What are the biggest annual events in Townsville?",
@@ -323,12 +241,12 @@ const Events = () => (
           "@graph": [
             {
               "@type": "Article",
-              headline: "Townsville Events, Festivals & What's On",
+              headline: "What's On in Townsville This Weekend",
               description: DESCRIPTION,
               mainEntityOfPage: `${SITE}${PATH}`,
               author: { "@type": "Person", name: "Duncan Ross" },
               publisher: { "@type": "Organization", name: "Townsville Guide" },
-              dateModified: "2026-08-07",
+              dateModified: UPDATED_ON,
             },
             {
               "@type": "BreadcrumbList",
@@ -358,67 +276,33 @@ const Events = () => (
       </div>
 
       <h1 className="text-3xl md:text-4xl font-bold mb-4">
-        What's On in Townsville This Weekend: Events, Markets &amp; Festivals
+        What's On in Townsville This Weekend
       </h1>
 
-      <p className="text-lg text-muted-foreground leading-relaxed mb-4">
-        Townsville hosts major sporting weekends, festivals, markets, live music, arts events and
-        family activities throughout the year. To see what's on this weekend, use the official
-        What's On Townsville calendar, which has the latest dates and listings. This guide covers
-        where events happen, including The Strand and Riverway, and how to plan a visit around
-        them.
-      </p>
-      <p className="text-muted-foreground leading-relaxed mb-8">
-        Event dates move from year to year, so nothing here is presented as a fixed schedule. Use
-        this page to work out what kind of event weekend suits you and how to build a trip around
-        it, then confirm the actual dates with the official calendar or the organiser.
+      <p className="text-lg text-muted-foreground leading-relaxed mb-8">
+        Markets, sport, music and community events for the weekend, from The Strand and the CBD to
+        Riverway and Magnetic Island, with times, venues and a link to check each one.
       </p>
 
+      {/* Weekly section: edit supabase/functions/_shared/thisWeekend.ts, nothing here. */}
       <ThisWeekendInTownsville />
+
+      <p className="text-muted-foreground leading-relaxed mb-8">
+        The rest of this guide covers where Townsville's events happen and how to plan a visit
+        around them. Dates move from year to year, so confirm anything outside the weekend list with
+        the official calendar or the organiser.
+      </p>
 
       <GuideQuickFacts className="mb-10" />
 
       {/* Primary official calendar CTA */}
       <section className="mb-12 rounded-xl border-2 border-primary/30 bg-primary/5 p-6 md:p-8">
-        <h2 className="text-2xl font-bold mb-3">What's On in Townsville Right Now?</h2>
+        <h2 className="text-2xl font-bold mb-3">What's on in Townsville today?</h2>
         <p className="text-muted-foreground leading-relaxed mb-5">
-          Event dates, venues and schedules change regularly. For the latest confirmed listings,
-          check the official What's On Townsville calendar.
+          Looking for today, a weeknight or a later date? Event dates, venues and schedules change
+          regularly, so check the official What's On Townsville calendar for the latest confirmed
+          listings.
         </p>
-        <p className="text-sm font-medium text-foreground mb-5">
-          Updated {formatUpdatedOn()} for the weekend of 4–6 December 2026.
-        </p>
-        <div className="space-y-6 mb-6">
-          {WEEKEND_EVENTS.map(({ day, items }) => (
-            <div key={day}>
-              <h3 className="text-lg font-semibold mb-3">{day}</h3>
-              <div className="space-y-4">
-                {items.map(({ name, time, venue, description, link }) => (
-                  <article key={name} className="rounded-xl border bg-card p-5">
-                    <h4 className="font-semibold text-foreground mb-1.5">{name}</h4>
-                    <p className="text-sm font-medium text-foreground">{time}</p>
-                    <p className="text-sm text-muted-foreground flex items-start gap-1.5 mb-2">
-                      <MapPin className="w-4 h-4 mt-0.5 shrink-0" aria-hidden="true" />
-                      {venue}
-                    </p>
-                    <p className="text-sm text-muted-foreground leading-relaxed mb-3">
-                      {description}
-                    </p>
-                    <a
-                      href={link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-sm text-primary font-medium hover:underline"
-                    >
-                      More info
-                      <ExternalLink className="w-4 h-4" aria-hidden="true" />
-                    </a>
-                  </article>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
         <Button asChild size="lg">
           <a href={WHATS_ON_URL} target="_blank" rel="noopener noreferrer">
             See What's On in Townsville Now
@@ -701,7 +585,7 @@ const Events = () => (
           </article>
           <article className="rounded-xl border bg-card p-5">
             <h3 className="font-semibold text-foreground mb-1.5 flex items-center gap-2">
-              <Ticket className="w-4 h-4 text-primary" aria-hidden="true" /> Free events
+              <Ticket className="w-4 h-4 text-primary" aria-hidden="true" /> Keeping it cheap
             </h3>
             <p className="text-sm text-muted-foreground leading-relaxed">
               Many community events and markets are free to attend, though some include paid
@@ -810,8 +694,8 @@ const Events = () => (
         <p className="text-muted-foreground leading-relaxed mb-4">
           Beyond the headline events, Townsville has a steady background programme: markets, local
           music, community events, cultural celebrations, workshops and exhibitions. Most of these
-          run on their own schedules, take seasonal breaks and change venue occasionally, which is
-          exactly why we do not publish times here.
+          run on their own schedules, take seasonal breaks and change venue occasionally, so apart
+          from the weekend list above we do not publish regular times here.
         </p>
         <div className="rounded-xl border bg-muted/40 p-5 flex flex-wrap items-center justify-between gap-4">
           <p className="text-sm text-muted-foreground max-w-xl">
