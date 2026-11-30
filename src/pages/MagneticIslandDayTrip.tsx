@@ -38,7 +38,7 @@ const PAGE_URL = `${SITE}${PAGE_PATH}`;
 const PAGE_TITLE = "Is Magnetic Island Worth a Day Trip from Townsville? Yes";
 const PAGE_DESCRIPTION =
   "Yes, for most visitors. It's a 20-minute ferry, and one day covers two or three bays and a walk. Here's the plan, and when to stay overnight instead.";
-const LAST_UPDATED = "21 November 2026";
+const LAST_UPDATED = "30 November 2026";
 
 const SEALINK = "https://www.sealink.com.au/magnetic-island/ferry-information";
 const TRANSLINK = "https://translink.com.au/";
@@ -53,7 +53,7 @@ const FAQS = [
   },
   {
     q: "Do you need a car on Magnetic Island?",
-    a: "No. Foot passengers can use island buses, taxis or tours, and many visitors complete a day trip without a vehicle. Taking a car adds flexibility and suits families carrying equipment, but it involves vehicle ferry costs and may need to be booked in advance.",
+    a: "No. Foot passengers can use island buses, taxis or tours, and many visitors complete a day trip without a vehicle. Taking a car adds flexibility and suits families carrying equipment, but it involves vehicle ferry costs, and the vehicle must be booked in advance.",
   },
   {
     q: "How long is the passenger ferry crossing?",
@@ -130,7 +130,7 @@ const MagneticIslandDayTrip = () => {
               name: "Townsville Guide",
               url: SITE,
             },
-            dateModified: "2026-08-05",
+            dateModified: "2026-11-30",
           })}
         </script>
         <script type="application/ld+json">
@@ -405,7 +405,7 @@ const MagneticIslandDayTrip = () => {
                 <CardContent>
                   <ul className="space-y-2 text-sm text-muted-foreground list-disc pl-5">
                     <li>Vehicle ferry costs are significantly higher</li>
-                    <li>Advance booking may be necessary</li>
+                    <li>The vehicle must be booked in advance</li>
                     <li>Availability can be limited during busy periods</li>
                     <li>Parking still needs to be considered on the island</li>
                     <li>A vehicle is not necessary for every day trip</li>

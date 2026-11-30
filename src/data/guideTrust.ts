@@ -401,12 +401,16 @@ export const GUIDE_TRUST_BY_PATH: Record<string, Partial<GuideTrustMeta>> = {
   },
   "/guides/magnetic-island-day-trip": {
     visitStatus: "research-based",
-    lastChecked: "5 August 2026",
+    lastChecked: "30 November 2026",
     officialSourcesChecked: true,
     officialSources: [
       {
         name: "SeaLink Queensland — Magnetic Island passenger ferry",
         url: "https://www.sealink.com.au/magnetic-island/ferry-information",
+      },
+      {
+        name: "Magnetic Island Ferries — vehicle ferry",
+        url: "https://www.magneticislandferries.com.au/",
       },
       {
         name: "Translink — bus services and timetables",
