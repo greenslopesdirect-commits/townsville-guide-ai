@@ -1,7 +1,6 @@
 import { Helmet } from "react-helmet";
 import { Link } from "react-router-dom";
 import SEOHead from "@/components/SEOHead";
-import GuideQuickFacts from "@/components/GuideQuickFacts";
 import FoundingPartnerCTA from "@/components/FoundingPartnerCTA";
 import {
   Accordion,
@@ -9,23 +8,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import {
-  ArrowRight,
-  Baby,
-  Building2,
-  Car,
-  Clock,
-  Compass,
-  Coins,
-  Info,
-  MapPin,
-  Mountain,
-  Ship,
-  Sun,
-  TreePine,
-  Umbrella,
-  Waves,
-} from "lucide-react";
+import { ArrowRight, Compass, Info } from "lucide-react";
 
 const SITE = "https://www.townsvilleguide.com.au";
 const PATH = "/things-to-do";
@@ -41,40 +24,124 @@ const PATHWAYS = [
   { label: "Kids", to: "/townsville-with-kids", name: "Townsville with Kids" },
   { label: "Budget", to: "/guides/free-things", name: "Free Things to Do" },
   { label: "Hot weather", to: "/guides/beat-the-heat", name: "Beat the Heat" },
-  { label: "Rain", to: "/guides/rainy-day-activities", name: "Rainy Day Activities" },
-  { label: "Beaches", to: "/beaches", name: "Townsville Beaches" },
-  { label: "Swimming safety", to: "/guides/stinger-safety", name: "Stinger Safety" },
-  { label: "Magnetic Island", to: "/guides/magnetic-island-day-trip", name: "Magnetic Island Day Trip" },
-  { label: "Paluma", to: "/guides/paluma-day-trip", name: "Paluma Day Trip" },
+  { label: "With a dog", to: "/dog-friendly", name: "Dog-Friendly Townsville" },
 ];
 
-const RELATED = [
-  { name: "First Time in Townsville", to: "/first-time-in-townsville", text: "Orientation and planning for a first visit." },
-  { name: "Townsville in One Day", to: "/townsville-in-one-day", text: "A realistic single-day itinerary." },
-  { name: "The Strand", to: "/the-strand", text: "Waterfront, Rockpool, Water Park and beaches." },
-  { name: "Castle Hill", to: "/castle-hill", text: "Townsville's main lookout, by car or on foot." },
-  { name: "Magnetic Island Day Trip", to: "/guides/magnetic-island-day-trip", text: "Planning a full island day." },
-  { name: "Townsville with Kids", to: "/townsville-with-kids", text: "Family days out, water play and wildlife." },
-  { name: "Free Things to Do", to: "/guides/free-things", text: "No-cost options across the city." },
-  { name: "Townsville Without a Car", to: "/townsville-without-a-car", text: "What works on foot, bus and ferry." },
-  { name: "Riverway", to: "/riverway", text: "Free lagoons, parkland and a gallery." },
-  { name: "Jezzine Barracks", to: "/jezzine-barracks", text: "Free heritage and coastal walking at Kissing Point." },
-  { name: "Townsville Beaches", to: "/beaches", text: "Which beaches suit swimming, walking or a picnic." },
-  { name: "Beat the Heat", to: "/guides/beat-the-heat", text: "How to structure a comfortable hot day." },
-  { name: "Rainy Day Activities", to: "/guides/rainy-day-activities", text: "Indoor and wet-weather options." },
-  { name: "Paluma Day Trip", to: "/guides/paluma-day-trip", text: "Rainforest, lookouts and the mountain drive." },
-  { name: "Dog-Friendly Townsville", to: "/dog-friendly", text: "Off-leash areas, dog beaches and pet-friendly cafés." },
-  { name: "Reef HQ Status", to: "/reef-hq-townsville", text: "Current closure status for the Great Barrier Reef Aquarium." },
+const ATTRACTIONS = [
+  {
+    name: "The Strand",
+    id: "the-strand",
+    cost: "Free; food and the Tobruk Memorial Baths cost extra",
+    time: "1–3 hours, longer with a swim",
+    best: "Early morning or late afternoon",
+    text: "Townsville's waterfront runs about 2.2 km along North Ward, with Magnetic Island across the water the whole way. It is a walk, a swim, a playground stop and a meal in one place: the Rockpool at the northern end and the Water Park in the middle are both free. Mornings are for swimming and coffee, evenings for dinner facing the sea. Most visitors come back more than once.",
+    links: [
+      { label: "Strand guide", to: "/the-strand" },
+    ],
+  },
+  {
+    name: "Castle Hill",
+    id: "castle-hill",
+    cost: "Free",
+    time: "20–60 minutes by car; longer on foot",
+    best: "Early morning or late afternoon",
+    text: "The pink granite hill in the middle of the city is the quickest way to understand how Townsville fits together: the port, the suburbs, the bay and the island all at once. A sealed road goes to the summit lookouts, so walking is optional. The tracks are steep and exposed, and heat matters more than fitness if you go up on foot.",
+    links: [
+      { label: "Castle Hill guide", to: "/castle-hill" },
+      { label: "Walking the tracks", to: "/guides/walking-castle-hill" },
+    ],
+  },
+  {
+    name: "Magnetic Island",
+    id: "magnetic-island",
+    cost: "SeaLink adult return $44 plus a $2 fuel levy (checked 30 November 2026); island transport extra",
+    time: "A full day",
+    best: "An early ferry; start any walk before the heat",
+    text: "The best day trip from Townsville is a 20-minute passenger ferry away, with bays, a local bus and walking tracks through national park. Choose two or three places rather than trying to see them all. The Forts Walk is the one most people ask about, for wartime relics, views and a good chance of koalas.",
+    links: [
+      { label: "Day trip plan", to: "/guides/magnetic-island-day-trip" },
+      { label: "Ferry guide", to: "/guides/magnetic-island-ferry" },
+      { label: "Forts Walk", to: "/guides/forts-walk-magnetic-island" },
+    ],
+  },
+  {
+    name: "Jezzine Barracks and Kissing Point",
+    id: "jezzine-barracks",
+    cost: "Free",
+    time: "1–2 hours",
+    best: "Early morning or late afternoon",
+    text: "At the northern end of The Strand, a former army base is now an open headland of boardwalks, military heritage, Indigenous interpretation and public art. It is the easiest way to add some history to a waterfront morning without a ticket or a car, and the shaded fenced playground helps if you have children with you.",
+    links: [
+      { label: "Jezzine Barracks guide", to: "/jezzine-barracks" },
+      { label: "Townsville history", to: "/history" },
+    ],
+  },
+  {
+    name: "Riverway",
+    id: "riverway",
+    cost: "Free lagoons; lockers cost extra",
+    time: "2–4 hours",
+    best: "Morning, or late afternoon in hot weather",
+    text: "Two large lagoons beside the Ross River in Thuringowa Central, shaded by rain trees and patrolled by lifeguards, with a gallery, library and parkland around them. This is where locals swim when the heat or stingers make the sea less appealing. Council opens the lagoons 6am to 8pm from November to April and 6am to 6pm from May to October.",
+    links: [
+      { label: "Riverway guide", to: "/riverway" },
+    ],
+  },
+  {
+    name: "Billabong Sanctuary",
+    id: "billabong-sanctuary",
+    cost: "Adults $54, children (4–16) $37, family of two adults and three children $152 (checked 30 November 2026)",
+    time: "2–3 hours",
+    best: "Early morning, when animals are more active",
+    text: "A bush-setting wildlife park about 20 minutes south of the city, and the surest way to see Australian animals up close: kangaroos to feed, crocodile feeding shows and keeper talks. It opens 9am to 4pm every day except Christmas Day. A koala photo costs extra.",
+    links: [
+      { label: "Billabong Sanctuary guide", to: "/billabong-sanctuary" },
+    ],
+  },
+  {
+    name: "Queensland Museum Tropics",
+    id: "museum",
+    cost: "North Queensland galleries free; some exhibitions charge",
+    time: "A couple of hours",
+    best: "The middle of a hot day, or when it rains",
+    text: "The city's main indoor attraction sits on Flinders Street beside Ross Creek and is open daily from 9am to 4pm. It is the obvious answer to a wet or sweltering afternoon, and the CBD's cafés are a short walk away.",
+    links: [
+      { label: "Museum visitor information", to: "https://www.museum.qld.gov.au/tropics/plan-your-visit" },
+      { label: "More wet-weather ideas", to: "/guides/rainy-day-activities" },
+    ],
+  },
+  {
+    name: "Beaches beyond The Strand",
+    id: "beaches",
+    cost: "Free",
+    time: "Half a day",
+    best: "Early or late in the day",
+    text: "Rowes Bay and Pallarenda are the quieter coast just north of the city, good for a long walk, a picnic and views back to Castle Hill. Check where it is safe to swim before you get in: marine stinger season typically runs from November to May.",
+    links: [
+      { label: "Townsville beaches", to: "/beaches" },
+      { label: "Pallarenda", to: "/pallarenda-beach" },
+      { label: "Rowes Bay", to: "/rowes-bay" },
+      { label: "Stinger safety", to: "/guides/stinger-safety" },
+    ],
+  },
+  {
+    name: "Paluma",
+    id: "paluma",
+    cost: "Natural attractions mostly free; fuel and food extra",
+    time: "Most of a day",
+    best: "Cooler, drier months; check road and park conditions first",
+    text: "Rainforest and cool mountain air about an hour and a half north, up a slow, winding range road. Pick one or two stops, fill up and buy supplies before the climb, and do not assume everything is open: road and park closures change what is possible.",
+    links: [
+      { label: "Paluma day trip guide", to: "/guides/paluma-day-trip" },
+      { label: "More nature and walks", to: "/nature" },
+    ],
+  },
 ];
 
 const faqs = [
   {
     q: "What are the best things to do in Townsville?",
     a: "The Strand, Castle Hill and a day trip to Magnetic Island are the three experiences most visitors remember. After those, Jezzine Barracks, Riverway, Billabong Sanctuary and a Paluma day trip round out a strong few days. Most of the best options are free.",
-  },
-  {
-    q: "What are the top three things to do in Townsville?",
-    a: "The Strand for the waterfront, swimming and food; Castle Hill for the city's best view; and Magnetic Island for the strongest day trip. If you only have limited time, do those three and leave the rest.",
   },
   {
     q: "How many days do you need in Townsville?",
@@ -139,7 +206,7 @@ const ThingsToDo = () => (
               mainEntityOfPage: `${SITE}${PATH}`,
               author: { "@type": "Person", name: "Duncan Ross" },
               publisher: { "@type": "Organization", name: "Townsville Guide" },
-              dateModified: "2026-08-07",
+              dateModified: "2026-11-30",
             },
             {
               "@type": "BreadcrumbList",
@@ -170,44 +237,12 @@ const ThingsToDo = () => (
       <h1 className="text-3xl md:text-4xl font-bold mb-4">Things to Do in Townsville</h1>
 
       <p className="text-lg text-muted-foreground leading-relaxed mb-4">
-        If you only do three things in Townsville, make them{" "}
-        <Link to="/the-strand" className="text-primary hover:underline">
-          The Strand
-        </Link>
-        ,{" "}
-        <Link to="/castle-hill" className="text-primary hover:underline">
-          Castle Hill
-        </Link>{" "}
-        and a day on{" "}
-        <Link to="/guides/magnetic-island-day-trip" className="text-primary hover:underline">
-          Magnetic Island
-        </Link>
-        . Everything else — {" "}
-        <Link to="/jezzine-barracks" className="text-primary hover:underline">
-          Jezzine Barracks
-        </Link>
-        ,{" "}
-        <Link to="/riverway" className="text-primary hover:underline">
-          Riverway
-        </Link>
-        , wildlife at{" "}
-        <Link to="/billabong-sanctuary" className="text-primary hover:underline">
-          Billabong Sanctuary
-        </Link>
-        , the{" "}
-        <Link to="/beaches" className="text-primary hover:underline">
-          beaches
-        </Link>
-        , a{" "}
-        <Link to="/guides/paluma-day-trip" className="text-primary hover:underline">
-          Paluma
-        </Link>{" "}
-        day trip, walks and viewpoints — builds on top of that core.
+        If you only do three things in Townsville, walk The Strand, go up Castle Hill and spend a
+        day on Magnetic Island. The rest builds on that core.
       </p>
       <p className="text-muted-foreground leading-relaxed mb-8">
-        This page is a discovery hub, not an encyclopaedia. Use it to work out what suits your trip
-        length, travel style, weather and transport, then follow the link through to the detailed
-        guide for whatever you choose.
+        Each attraction below has what it is, what it costs, how long to allow, when to go and a
+        link to the detailed guide. Three to four days is comfortable for a first visit.
       </p>
 
       <figure className="mb-8">
@@ -244,498 +279,30 @@ const ThingsToDo = () => (
         </Link>
       </div>
 
-      <section className="mb-10 rounded-xl border bg-muted/40 p-5 md:p-6" aria-labelledby="things-quick-answer">
-        <h2 id="things-quick-answer" className="text-xl font-bold mb-3">
-          Things to do in Townsville, by what you need
-        </h2>
-        <ul className="space-y-2 text-muted-foreground leading-relaxed list-disc pl-5">
-          <li>
-            <strong className="text-foreground">Free:</strong> The Strand, Castle Hill, the{" "}
-            <Link to="/riverway" className="text-primary hover:underline">Riverway lagoons</Link>,{" "}
-            <Link to="/jezzine-barracks" className="text-primary hover:underline">Jezzine Barracks</Link>{" "}
-            and the beaches. See{" "}
-            <Link to="/guides/free-things" className="text-primary hover:underline">free things to do</Link>.
-          </li>
-          <li>
-            <strong className="text-foreground">With kids:</strong> the Strand Water Park and
-            Rockpool, Riverway, Billabong Sanctuary and a Magnetic Island day. See{" "}
-            <Link to="/townsville-with-kids" className="text-primary hover:underline">Townsville with kids</Link>.
-          </li>
-          <li>
-            <strong className="text-foreground">Rain:</strong> Queensland Museum Tropics, galleries,
-            libraries and long café stops. See{" "}
-            <Link to="/guides/rainy-day-activities" className="text-primary hover:underline">rainy day activities</Link>.
-          </li>
-          <li>
-            <strong className="text-foreground">Day trips:</strong> Magnetic Island is the strongest;
-            Paluma is the alternative if you want rainforest and cooler air.
-          </li>
-        </ul>
-        <p className="mt-3 text-sm text-muted-foreground">
-          Reef HQ (the Great Barrier Reef Aquarium) is closed for redevelopment, so it is not on
-          this list.
-        </p>
-      </section>
-
-      <GuideQuickFacts className="mb-10" />
-
-      <section className="mb-12">
-        <h2 className="text-2xl font-bold mb-2">Start here: the essential Townsville experiences</h2>
-        <p className="text-muted-foreground mb-6">
-          Five experiences carry most of a Townsville visit. They are not equally important — the
-          first three matter most.
-        </p>
-
+      <section className="mb-12" aria-labelledby="main-attractions">
+        <h2 id="main-attractions" className="text-2xl font-bold mb-6">The main attractions</h2>
         <div className="space-y-8">
-          <div>
-            <h3 className="text-xl font-semibold mb-2 flex items-center gap-2">
-              <Waves className="w-5 h-5 text-primary" aria-hidden="true" /> 1. The Strand
-            </h3>
-            <p className="text-muted-foreground leading-relaxed">
-              The easiest all-round introduction to the city: a long waterfront for walking, safe
-              swimming options, playgrounds and family facilities, and cafés and restaurants along
-              the way. Mornings are for walking and swimming, early evenings for food and the
-              sunset. Most visitors return more than once. See the full{" "}
-              <Link to="/the-strand" className="text-primary hover:underline">
-                Strand guide
-              </Link>
-              .
-            </p>
-          </div>
-
-          <div>
-            <h3 className="text-xl font-semibold mb-2 flex items-center gap-2">
-              <Mountain className="w-5 h-5 text-primary" aria-hidden="true" /> 2. Castle Hill
-            </h3>
-            <p className="text-muted-foreground leading-relaxed">
-              The city's best major viewpoint, and the fastest way to understand how Townsville fits
-              together. You can drive to the lookout — walking up is optional, and the tracks are
-              exposed, so heat matters far more than fitness for anyone going up on foot. See{" "}
-              <Link to="/castle-hill" className="text-primary hover:underline">
-                Castle Hill
-              </Link>{" "}
-              for visiting, or{" "}
-              <Link to="/guides/walking-castle-hill" className="text-primary hover:underline">
-                walking Castle Hill
-              </Link>{" "}
-              for the tracks.
-            </p>
-          </div>
-
-          <div>
-            <h3 className="text-xl font-semibold mb-2 flex items-center gap-2">
-              <Ship className="w-5 h-5 text-primary" aria-hidden="true" /> 3. Magnetic Island
-            </h3>
-            <p className="text-muted-foreground leading-relaxed">
-              The strongest day trip in the region, and best treated as its own full day rather than
-              squeezed around other plans. Start with the{" "}
-              <Link to="/guides/magnetic-island-day-trip" className="text-primary hover:underline">
-                day trip guide
-              </Link>
-              , check the{" "}
-              <Link to="/guides/magnetic-island-ferry" className="text-primary hover:underline">
-                ferry guide
-              </Link>{" "}
-              before you go, and consider the{" "}
-              <Link to="/guides/forts-walk-magnetic-island" className="text-primary hover:underline">
-                Forts Walk
-              </Link>{" "}
-              if you want wildlife and views.
-            </p>
-          </div>
-
-          <div>
-            <h3 className="text-xl font-semibold mb-2 flex items-center gap-2">
-              <Building2 className="w-5 h-5 text-primary" aria-hidden="true" /> 4. Jezzine Barracks
-              and Kissing Point
-            </h3>
-            <p className="text-muted-foreground leading-relaxed">
-              Free, easy to combine with The Strand, and a good mix of heritage, public art and
-              coastal views. It walks well, suits families, and adds about an hour to a waterfront
-              morning. See{" "}
-              <Link to="/jezzine-barracks" className="text-primary hover:underline">
-                Jezzine Barracks
-              </Link>
-              .
-            </p>
-          </div>
-
-          <div>
-            <h3 className="text-xl font-semibold mb-2 flex items-center gap-2">
-              <TreePine className="w-5 h-5 text-primary" aria-hidden="true" /> 5. Riverway
-            </h3>
-            <p className="text-muted-foreground leading-relaxed">
-              Free swimming lagoons, parkland and local recreation on the Ross River — more of a
-              local-life outing than a headline attraction, and genuinely useful on a hot day or
-              with children. See{" "}
-              <Link to="/riverway" className="text-primary hover:underline">
-                Riverway
-              </Link>
-              .
-            </p>
-          </div>
+          {ATTRACTIONS.map((x) => (
+            <article key={x.id}>
+              <h3 id={x.id} className="text-xl font-semibold mb-2">{x.name}</h3>
+              <p className="text-muted-foreground leading-relaxed mb-3">{x.text}</p>
+              <dl className="text-sm space-y-1 mb-3">
+                <div><dt className="inline font-semibold text-foreground">Cost: </dt><dd className="inline text-muted-foreground">{x.cost}</dd></div>
+                <div><dt className="inline font-semibold text-foreground">Time needed: </dt><dd className="inline text-muted-foreground">{x.time}</dd></div>
+                <div><dt className="inline font-semibold text-foreground">Best time: </dt><dd className="inline text-muted-foreground">{x.best}</dd></div>
+              </dl>
+              <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
+                {x.links.map((l) =>
+                  l.to.startsWith("/") ? (
+                    <Link key={l.to} to={l.to} className="text-primary font-medium hover:underline">{l.label} →</Link>
+                  ) : (
+                    <a key={l.to} href={l.to} target="_blank" rel="noopener noreferrer" className="text-primary font-medium hover:underline">{l.label} →</a>
+                  ),
+                )}
+              </div>
+            </article>
+          ))}
         </div>
-      </section>
-
-      <section className="mb-12">
-        <h2 className="text-2xl font-bold mb-6">Best things to do by traveller type</h2>
-
-        <div className="space-y-8">
-          <div>
-            <h3 className="text-xl font-semibold mb-2">First-time visitors</h3>
-            <p className="text-muted-foreground leading-relaxed">
-              Prioritise The Strand, Castle Hill and Magnetic Island, in that order, and add
-              anything else only once those are locked in. Our{" "}
-              <Link to="/first-time-in-townsville" className="text-primary hover:underline">
-                first time in Townsville
-              </Link>{" "}
-              guide covers orientation, where to base yourself and how long to stay.
-            </p>
-          </div>
-
-          <div>
-            <h3 className="text-xl font-semibold mb-2 flex items-center gap-2">
-              <Baby className="w-5 h-5 text-primary" aria-hidden="true" /> With kids
-            </h3>
-            <p className="text-muted-foreground leading-relaxed">
-              The Strand Water Park and playgrounds, the Riverway lagoons,{" "}
-              <Link to="/billabong-sanctuary" className="text-primary hover:underline">
-                Billabong Sanctuary
-              </Link>{" "}
-              for wildlife, and a Magnetic Island day are the dependable options. Full planning in{" "}
-              <Link to="/townsville-with-kids" className="text-primary hover:underline">
-                Townsville with kids
-              </Link>
-              .
-            </p>
-          </div>
-
-          <div>
-            <h3 className="text-xl font-semibold mb-2 flex items-center gap-2">
-              <Coins className="w-5 h-5 text-primary" aria-hidden="true" /> On a budget
-            </h3>
-            <p className="text-muted-foreground leading-relaxed">
-              The Strand, Castle Hill, Riverway, Jezzine Barracks, the beaches and the walking paths
-              between them are all free. A good Townsville day often has no ticket in it — see{" "}
-              <Link to="/guides/free-things" className="text-primary hover:underline">
-                free things to do
-              </Link>
-              .
-            </p>
-          </div>
-
-          <div>
-            <h3 className="text-xl font-semibold mb-2 flex items-center gap-2">
-              <Car className="w-5 h-5 text-primary" aria-hidden="true" /> Without a car
-            </h3>
-            <p className="text-muted-foreground leading-relaxed">
-              The Strand, North Ward, Jezzine Barracks and the CBD form a walkable cluster, and the
-              Magnetic Island ferry leaves from the city, so the best day trip is car-free too. See{" "}
-              <Link to="/townsville-without-a-car" className="text-primary hover:underline">
-                Townsville without a car
-              </Link>
-              .
-            </p>
-          </div>
-
-          <div>
-            <h3 className="text-xl font-semibold mb-2 flex items-center gap-2">
-              <Sun className="w-5 h-5 text-primary" aria-hidden="true" /> In hot weather
-            </h3>
-            <p className="text-muted-foreground leading-relaxed">
-              Do exposed activities early, swim through the middle of the day at Riverway, the
-              Rockpool or the Strand Water Park, then take an indoor break in the afternoon. The{" "}
-              <Link to="/guides/beat-the-heat" className="text-primary hover:underline">
-                beat the heat
-              </Link>{" "}
-              guide has the full approach.
-            </p>
-          </div>
-
-          <div>
-            <h3 className="text-xl font-semibold mb-2 flex items-center gap-2">
-              <Umbrella className="w-5 h-5 text-primary" aria-hidden="true" /> When it rains
-            </h3>
-            <p className="text-muted-foreground leading-relaxed">
-              Queensland Museum Tropics, galleries, libraries and long café stops all work, and
-              light rain rarely stops a waterfront walk. See{" "}
-              <Link to="/guides/rainy-day-activities" className="text-primary hover:underline">
-                rainy day activities
-              </Link>
-              .
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section className="mb-12">
-        <h2 className="text-2xl font-bold mb-6">Best things to do by interest</h2>
-
-        <div className="space-y-8">
-          <div>
-            <h3 className="text-xl font-semibold mb-2">Beaches and swimming</h3>
-            <p className="text-muted-foreground leading-relaxed">
-              The Strand is the easiest and best set up,{" "}
-              <Link to="/pallarenda-beach" className="text-primary hover:underline">
-                Pallarenda
-              </Link>{" "}
-              is the quieter alternative, and the{" "}
-              <Link to="/riverway" className="text-primary hover:underline">
-                Riverway
-              </Link>{" "}
-              lagoons are the reliable freshwater option. Current stinger and swimming conditions
-              matter more than the beach itself — check the{" "}
-              <Link to="/beaches" className="text-primary hover:underline">
-                beaches guide
-              </Link>{" "}
-              and{" "}
-              <Link to="/guides/stinger-safety" className="text-primary hover:underline">
-                marine stinger safety
-              </Link>{" "}
-              before you swim.
-            </p>
-          </div>
-
-          <div>
-            <h3 className="text-xl font-semibold mb-2">Walking and views</h3>
-            <p className="text-muted-foreground leading-relaxed">
-              <Link to="/castle-hill" className="text-primary hover:underline">
-                Castle Hill
-              </Link>{" "}
-              is the headline view, with the{" "}
-              <Link to="/guides/walking-castle-hill" className="text-primary hover:underline">
-                walking tracks
-              </Link>{" "}
-              for anyone going up on foot. The{" "}
-              <Link to="/jezzine-barracks" className="text-primary hover:underline">
-                Jezzine and Kissing Point
-              </Link>{" "}
-              headland, the Strand promenade, and the Ross River paths around{" "}
-              <Link to="/riverway" className="text-primary hover:underline">
-                Riverway
-              </Link>{" "}
-              cover flatter, shadier walking.
-            </p>
-          </div>
-
-          <div>
-            <h3 className="text-xl font-semibold mb-2">Wildlife and nature</h3>
-            <p className="text-muted-foreground leading-relaxed">
-              <Link to="/billabong-sanctuary" className="text-primary hover:underline">
-                Billabong Sanctuary
-              </Link>{" "}
-              is the best guaranteed wildlife experience.{" "}
-              <Link to="/guides/forts-walk-magnetic-island" className="text-primary hover:underline">
-                Magnetic Island's Forts Walk
-              </Link>{" "}
-              is the best chance of seeing koalas in the wild, and{" "}
-              <Link to="/guides/paluma-day-trip" className="text-primary hover:underline">
-                Paluma
-              </Link>{" "}
-              is the rainforest option. Closer to town, the Cape Pallarenda area near{" "}
-              <Link to="/pallarenda-beach" className="text-primary hover:underline">
-                Pallarenda Beach
-              </Link>{" "}
-              and the wider{" "}
-              <Link to="/nature" className="text-primary hover:underline">
-                nature and walks
-              </Link>{" "}
-              areas are easy add-ons.
-            </p>
-          </div>
-
-          <div>
-            <h3 className="text-xl font-semibold mb-2">History and culture</h3>
-            <p className="text-muted-foreground leading-relaxed">
-              <Link to="/jezzine-barracks" className="text-primary hover:underline">
-                Jezzine Barracks
-              </Link>{" "}
-              combines military heritage, Indigenous cultural interpretation and public art in one
-              free walk. Queensland Museum Tropics is the main indoor museum, with the Army Museum
-              North Queensland, city galleries and CBD public art filling out a half-day. Background
-              reading in our{" "}
-              <Link to="/history" className="text-primary hover:underline">
-                Townsville history
-              </Link>{" "}
-              guide.
-            </p>
-          </div>
-
-          <div>
-            <h3 className="text-xl font-semibold mb-2">Day trips</h3>
-            <p className="text-muted-foreground leading-relaxed">
-              <Link to="/guides/magnetic-island-day-trip" className="text-primary hover:underline">
-                Magnetic Island
-              </Link>{" "}
-              first,{" "}
-              <Link to="/guides/paluma-day-trip" className="text-primary hover:underline">
-                Paluma
-              </Link>{" "}
-              second. Shorter outings north to{" "}
-              <Link to="/pallarenda-beach" className="text-primary hover:underline">
-                Pallarenda
-              </Link>{" "}
-              or{" "}
-              <Link to="/rowes-bay" className="text-primary hover:underline">
-                Rowes Bay
-              </Link>{" "}
-              work as half-days rather than full ones.
-            </p>
-          </div>
-
-          <div>
-            <h3 className="text-xl font-semibold mb-2">Free activities</h3>
-            <p className="text-muted-foreground leading-relaxed">
-              Rather than repeat the list here, see our{" "}
-              <Link to="/guides/free-things" className="text-primary hover:underline">
-                free things to do in Townsville
-              </Link>{" "}
-              guide.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section className="mb-12">
-        <h2 className="text-2xl font-bold mb-6 flex items-center gap-2">
-          <Clock className="w-6 h-6 text-primary" aria-hidden="true" /> Best things to do if you
-          only have…
-        </h2>
-
-        <div className="grid gap-4 sm:grid-cols-2">
-          <div className="bg-card rounded-xl p-5 border">
-            <h3 className="font-semibold mb-2">Half a day</h3>
-            <p className="text-sm text-muted-foreground leading-relaxed">
-              The Strand plus the Castle Hill lookout, or The Strand plus Jezzine Barracks if you
-              would rather walk than drive.
-            </p>
-          </div>
-          <div className="bg-card rounded-xl p-5 border">
-            <h3 className="font-semibold mb-2">One day</h3>
-            <p className="text-sm text-muted-foreground leading-relaxed">
-              Follow our{" "}
-              <Link to="/townsville-in-one-day" className="text-primary hover:underline">
-                Townsville in one day
-              </Link>{" "}
-              itinerary rather than assembling your own.
-            </p>
-          </div>
-          <div className="bg-card rounded-xl p-5 border">
-            <h3 className="font-semibold mb-2">Two days</h3>
-            <p className="text-sm text-muted-foreground leading-relaxed">
-              Day 1: The Strand, Jezzine Barracks and Castle Hill. Day 2: Magnetic Island as a full
-              day.
-            </p>
-          </div>
-          <div className="bg-card rounded-xl p-5 border">
-            <h3 className="font-semibold mb-2">Three to four days</h3>
-            <p className="text-sm text-muted-foreground leading-relaxed">
-              Add Riverway, Billabong Sanctuary, a museum, a Paluma day trip and slower Strand time.
-              Pick two or three of those, not all of them.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section className="mb-12">
-        <h2 className="text-2xl font-bold mb-6">Major attractions vs local-style experiences</h2>
-        <div className="grid gap-4 sm:grid-cols-2">
-          <div className="bg-card rounded-xl p-5 border">
-            <h3 className="font-semibold mb-3">Major visitor priorities</h3>
-            <ul className="space-y-1.5 text-sm text-muted-foreground">
-              <li>The Strand</li>
-              <li>Castle Hill</li>
-              <li>Magnetic Island</li>
-              <li>Billabong Sanctuary</li>
-            </ul>
-          </div>
-          <div className="bg-card rounded-xl p-5 border">
-            <h3 className="font-semibold mb-3">Local-style experiences</h3>
-            <ul className="space-y-1.5 text-sm text-muted-foreground">
-              <li>Riverway</li>
-              <li>Jezzine Barracks</li>
-              <li>Rowes Bay</li>
-              <li>Pallarenda</li>
-              <li>Weekend markets</li>
-              <li>Ross River paths</li>
-              <li>Anderson Park botanic gardens</li>
-            </ul>
-          </div>
-        </div>
-        <p className="text-muted-foreground leading-relaxed mt-4">
-          The first list is what most visitors would regret missing. The second is what makes a
-          longer stay feel less like sightseeing — worthwhile additions rather than must-sees.
-        </p>
-      </section>
-
-      <section className="mb-12">
-        <h2 className="text-2xl font-bold mb-6">Free vs paid</h2>
-        <div className="grid gap-4 sm:grid-cols-2">
-          <div className="bg-card rounded-xl p-5 border">
-            <h3 className="font-semibold mb-3">Strong free options</h3>
-            <ul className="space-y-1.5 text-sm text-muted-foreground">
-              <li>The Strand</li>
-              <li>Castle Hill</li>
-              <li>Riverway lagoons</li>
-              <li>Jezzine Barracks</li>
-              <li>Beaches</li>
-              <li>Public walking paths</li>
-            </ul>
-          </div>
-          <div className="bg-card rounded-xl p-5 border">
-            <h3 className="font-semibold mb-3">Paid options</h3>
-            <ul className="space-y-1.5 text-sm text-muted-foreground">
-              <li>Billabong Sanctuary</li>
-              <li>Museums and ticketed exhibitions</li>
-              <li>The Magnetic Island ferry</li>
-              <li>Tours</li>
-              <li>Reef and diving experiences</li>
-            </ul>
-          </div>
-        </div>
-        <p className="text-muted-foreground leading-relaxed mt-4">
-          Prices and admission arrangements change, so check current details with each operator. For
-          a full no-cost itinerary, see{" "}
-          <Link to="/guides/free-things" className="text-primary hover:underline">
-            free things to do
-          </Link>
-          .
-        </p>
-      </section>
-
-      <section className="mb-12">
-        <h2 className="text-2xl font-bold mb-6">Indoor vs outdoor</h2>
-        <div className="grid gap-4 sm:grid-cols-2">
-          <div className="bg-card rounded-xl p-5 border">
-            <h3 className="font-semibold mb-3">Outdoor</h3>
-            <ul className="space-y-1.5 text-sm text-muted-foreground">
-              <li>The Strand</li>
-              <li>Castle Hill</li>
-              <li>Magnetic Island</li>
-              <li>Riverway</li>
-              <li>Jezzine Barracks</li>
-              <li>Beaches</li>
-              <li>Paluma</li>
-            </ul>
-          </div>
-          <div className="bg-card rounded-xl p-5 border">
-            <h3 className="font-semibold mb-3">Indoor and sheltered</h3>
-            <ul className="space-y-1.5 text-sm text-muted-foreground">
-              <li>Queensland Museum Tropics</li>
-              <li>Galleries</li>
-              <li>Libraries</li>
-              <li>Shopping centres and cinema</li>
-              <li>Cafés</li>
-            </ul>
-          </div>
-        </div>
-        <p className="text-muted-foreground leading-relaxed mt-4">
-          More wet-weather detail in{" "}
-          <Link to="/guides/rainy-day-activities" className="text-primary hover:underline">
-            rainy day activities
-          </Link>
-          .
-        </p>
       </section>
 
       <section className="mb-12">
@@ -749,40 +316,13 @@ const ThingsToDo = () => (
           <Link to="/reef-hq-townsville" className="text-primary hover:underline">
             Reef HQ status page
           </Link>{" "}
-          for the current position and indoor alternatives.
+          for the current position and indoor alternatives. Going out to the reef itself is a
+          separate trip: see{" "}
+          <Link to="/great-barrier-reef-townsville" className="text-primary hover:underline">
+            the Great Barrier Reef from Townsville
+          </Link>
+          .
         </p>
-      </section>
-
-      <section className="mb-12">
-        <h2 className="text-2xl font-bold mb-6 flex items-center gap-2">
-          <MapPin className="w-6 h-6 text-primary" aria-hidden="true" /> Suggested activity
-          combinations
-        </h2>
-        <ul className="space-y-3 text-muted-foreground">
-          <li>
-            <strong className="text-foreground">Strand + Jezzine Barracks</strong> — an easy central
-            half-day on foot.
-          </li>
-          <li>
-            <strong className="text-foreground">Castle Hill + The Strand</strong> — a good
-            late-afternoon and early-evening combination.
-          </li>
-          <li>
-            <strong className="text-foreground">Riverway + a western-suburbs stop</strong> — a
-            useful family or hot-weather outing.
-          </li>
-          <li>
-            <strong className="text-foreground">Magnetic Island</strong> — best treated as its own
-            day.
-          </li>
-          <li>
-            <strong className="text-foreground">Paluma</strong> — also best treated as its own day.
-          </li>
-          <li>
-            <strong className="text-foreground">Pallarenda + Jezzine or Rowes Bay</strong> — a good
-            coastal afternoon.
-          </li>
-        </ul>
       </section>
 
       <section className="mb-12">
@@ -796,7 +336,6 @@ const ThingsToDo = () => (
             "Treating Paluma as a short suburban outing.",
             "Overlooking the free attractions, which include some of the best ones.",
             "Driving back and forth across the city instead of grouping nearby places.",
-            "Expecting Reef HQ to be open.",
             "Ignoring wet-season weather and road conditions.",
             "Assuming a car is required for every activity.",
           ].map((m) => (
@@ -856,24 +395,6 @@ const ThingsToDo = () => (
         </Accordion>
       </section>
 
-      <section className="mb-4">
-        <h2 className="text-2xl font-bold mb-4">Related guides</h2>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {RELATED.map((r) => (
-            <Link
-              key={r.to}
-              to={r.to}
-              className="block bg-card rounded-xl p-5 border hover:border-primary hover:shadow-md transition"
-            >
-              <h3 className="font-semibold text-foreground mb-1 flex items-center gap-1.5">
-                {r.name}
-                <ArrowRight className="w-4 h-4 text-primary" aria-hidden="true" />
-              </h3>
-              <p className="text-sm text-muted-foreground">{r.text}</p>
-            </Link>
-          ))}
-        </div>
-      </section>
     </div>
 
     <FoundingPartnerCTA />
