@@ -26,7 +26,7 @@ const faqs = [
   },
   {
     q: "Where's the best spot to watch the sunset at Rowes Bay?",
-    a: "Anywhere along the foreshore works, but the grassy area opposite The Fish Inn is a local favourite — grab fish and chips, sit on the grass, and watch the sun drop over Magnetic Island to the north-west.",
+    a: "Anywhere along the foreshore works — bring fish and chips, sit on the grass, and watch the sun drop over Magnetic Island to the north-west.",
   },
 ];
 
@@ -161,7 +161,7 @@ const RowesBay = () => {
                 <div>
                   <h2 className="text-lg font-bold mb-2 text-amber-900">Duncan's Local Tip</h2>
                   <p className="text-amber-900/90 leading-relaxed text-sm">
-                    Time your visit for about 45 minutes before sunset. Park near The Fish Inn, grab a paper-wrapped feed, then walk it across to the grass strip on the foreshore. You'll get Magnetic Island silhouetted against the colour, far fewer people than The Strand, and — if the tide's right — mirror-flat water. Bring a jumper in the Dry; the breeze picks up fast once the sun drops.
+                    Time your visit for about 45 minutes before sunset. Bring a paper-wrapped feed of fish and chips and settle in on the grass strip along the foreshore. You'll get Magnetic Island silhouetted against the colour, far fewer people than The Strand, and — if the tide's right — mirror-flat water. Bring a jumper in the Dry; the breeze picks up fast once the sun drops.
                   </p>
                 </div>
               </div>
@@ -215,10 +215,6 @@ const RowesBay = () => {
                 </h3>
                 <div className="space-y-4">
                   <div className="border-l-2 border-primary pl-4">
-                    <h4 className="font-semibold">The Fish Inn</h4>
-                    <p className="text-sm text-gray-600">Iconic local spot. Grab fish & chips and sit in the park across the road.</p>
-                  </div>
-                  <div className="border-l-2 border-gray-200 pl-4">
                     <h4 className="font-semibold">Soroptimist Park</h4>
                     <p className="text-sm text-gray-600">Great BBQ facilities and playgrounds for kids.</p>
                   </div>
