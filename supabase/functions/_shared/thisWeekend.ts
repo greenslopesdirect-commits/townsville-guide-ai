@@ -49,7 +49,7 @@ export const COUNCIL_WHATS_ON_URL = "https://whatson.townsville.qld.gov.au/";
  * Date these listings were last updated, YYYY-MM-DD. /events shows it in the "Updated ..." line and
  * in the "About this guide" panel's "Last checked", so change it here when you change `items`.
  */
-export const UPDATED_ON = "2026-11-23";
+export const UPDATED_ON = "2026-11-30";
 
 /** "9 November 2026" from a YYYY-MM-DD string. */
 export const formatUpdatedOn = (iso: string = UPDATED_ON): string => {
@@ -62,44 +62,44 @@ export const formatUpdatedOn = (iso: string = UPDATED_ON): string => {
 };
 
 export const THIS_WEEKEND: ThisWeekendData = {
-  from: "2026-11-27",
-  to: "2026-11-29",
+  from: "2026-12-04",
+  to: "2026-12-06",
   items: [
     {
-      name: "Lady's Drag Christmas Bingo",
-      place: "Bohle Barn, 10 Shaw Road, Shaw",
-      time: "Fri 27 Nov, 7pm–9pm (doors 6pm)",
-      link: "https://www.eventbrite.com.au/e/ladys-drag-christmas-bingo-tickets-2004156944371",
+      name: "Strand Night Markets",
+      place: "Strand Park, 37–43 The Strand, North Ward",
+      time: "Fri 4 Dec, 5pm–9:30pm",
+      link: "https://whatson.townsville.qld.gov.au/events/strand-night-markets",
     },
     {
-      name: "Christmas at Coffee Presto",
-      place: "Coffee Presto, 103 Bowen Road, Rosslea",
-      time: "Sat 28 Nov, 7am–12pm",
-      link: "https://allevents.in/rosslea/christmas-at-coffee-presto/200031067061035",
+      name: "Stable in the City",
+      place: "Four CBD hubs, starting at YWAM Youth Precinct, 312 Walker Street",
+      time: "Thu 3 – Sat 5 Dec, 5:30pm–9pm",
+      link: "https://stablenq.com.au/stable-in-the-city",
     },
     {
-      name: "Townsville Train Park running day",
-      place: "Townsville Train Park, Railway Estate",
-      time: "Sat 28 Nov, 4pm–7pm",
-      link: "https://allevents.in/railway-estate/running-day/200030968616240",
+      name: "Townsville Fire v Adelaide Lightning",
+      place: "Townsville Entertainment and Convention Centre",
+      time: "Sat 5 Dec, 6pm",
+      link: "https://www.the-ville.com.au/whats-on/townsville-fire-26-27-season/",
     },
     {
       name: "Cotters Market",
       place: "Flinders Street, Townsville City",
-      time: "Sun 29 Nov, 8:30am–1pm",
+      time: "Sun 6 Dec, 8:30am–1pm",
       link: "https://townsville.qld.gov.au/about-townsville/shopping-and-markets",
     },
     {
       name: "Magnetic Island Markets",
       place: "Horseshoe Bay foreshore, Magnetic Island",
-      time: "Sun 29 Nov, 9am–2pm",
+      time: "Sun 6 Dec, 9am–2pm",
       link: "https://whatson.townsville.qld.gov.au/events/magnetic-island-markets",
     },
     {
-      name: "Community Christmas Party",
-      place: "Northreach Baptist Church, 38 Canterbury Road, Kirwan",
-      time: "Sun 29 Nov, 4:30pm–7:30pm",
-      link: "https://allevents.in/thuringowa-central/community-christmas-party/200031002627817",
+      name: "Carols by Candlelight",
+      place: "Riverway Complex, 20 Village Boulevard, Thuringowa Central",
+      time: "Sun 6 Dec, 4pm–8pm",
+      link: "https://whatson.townsville.qld.gov.au/events/carols-by-candlelight",
     },
   ],
 };

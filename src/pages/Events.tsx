@@ -37,90 +37,83 @@ const PATH = "/events";
 /** Official council events calendar — the authoritative source for current listings. */
 const WHATS_ON_URL = "https://whatson.townsville.qld.gov.au/";
 
-/** Weekend of Fri 27–Sun 29 November 2026, in date order. */
+/** Weekend of Fri 4–Sun 6 December 2026, in date order. */
 const WEEKEND_EVENTS = [
   {
-    day: "Friday 27 November",
+    day: "Friday 4 December",
     items: [
       {
-        name: "Poison Oak – Album Launch: We Used to Talk",
-        time: "Fri 27 Nov, doors 7pm",
-        venue: "Otherwise Bar, 87-95 Flinders Street, Townsville City",
-        description: "Local band Poison Oak launch their new album with support from Home Improvement, Reverence and Relaxolotyl ($20 on the door, 18+).",
-        link: "https://www.eventbrite.com.au/e/poison-oak-album-launch-we-used-to-talk-tickets-2002398756584",
+        name: "Strand Night Markets",
+        time: "Fri 4 Dec, 5pm–9:30pm",
+        venue: "Strand Park, 37–43 The Strand, North Ward",
+        description: "Free monthly night market on the waterfront with food, crafts and local stalls.",
+        link: "https://whatson.townsville.qld.gov.au/events/strand-night-markets",
       },
       {
-        name: "Lady's Drag Christmas Bingo",
-        time: "Fri 27 Nov, 7pm–9pm (doors 6pm)",
-        venue: "Bohle Barn, 10 Shaw Road, Shaw",
-        description: "Five rounds of Christmas bingo with drag entertainment, sing-alongs and a raffle, hosted by Lady Saint Diva (18+).",
-        link: "https://www.eventbrite.com.au/e/ladys-drag-christmas-bingo-tickets-2004156944371",
+        name: "Stable in the City",
+        time: "Thu 3 – Sat 5 Dec, 5:30pm–9pm",
+        venue: "Four CBD hubs, starting at YWAM Youth Precinct, 312 Walker Street",
+        description: "A free Christmas trail through the city, with a nativity story, activities and a free shuttle between hubs.",
+        link: "https://stablenq.com.au/stable-in-the-city",
       },
       {
-        name: "In the Heart of the North [Part 3]: The Douglas Kagi Gift (plus Young Indigenous Printmakers, Transitions, EV2 Sportswear and the North Queensland Ceramic Awards)",
-        time: "On now until 17 Jan 2027",
-        venue: "Perc Tucker Regional Gallery",
-        description: "Several current exhibitions to see at the city's regional gallery.",
-        link: "https://www.townsville.qld.gov.au/facilities-and-recreation/theatres-and-galleries/perc-tucker-regional-gallery/exhibitions",
+        name: "Community Christmas Market",
+        time: "Mon 30 Nov – Sun 13 Dec; Fri 9am–4:30pm, Sat 9am–12pm, Sun 8am–1pm",
+        venue: "280 Flinders Street (Northtown Building), Townsville City",
+        description: "A pop-up Christmas market of local makers and small businesses in the CBD.",
+        link: "https://www.togethertownsville.com.au/community-events/",
       },
     ],
   },
   {
-    day: "Saturday 28 November",
+    day: "Saturday 5 December",
     items: [
       {
-        name: "Christmas at Coffee Presto",
-        time: "Sat 28 Nov, 7am–12pm",
-        venue: "Coffee Presto, 103 Bowen Road, Rosslea",
-        description: "Pop-up Christmas market with local stallholders, food and coffee.",
-        link: "https://allevents.in/rosslea/christmas-at-coffee-presto/200031067061035",
+        name: "Townsville Fire v Adelaide Lightning",
+        time: "Sat 5 Dec, 6pm",
+        venue: "Townsville Entertainment and Convention Centre",
+        description: "The reigning champions host Adelaide in a WNBL home game.",
+        link: "https://www.the-ville.com.au/whats-on/townsville-fire-26-27-season/",
       },
       {
-        name: "Townsville Train Park running day",
-        time: "Sat 28 Nov, 4pm–7pm",
-        venue: "Townsville Train Park, Railway Estate",
-        description: "The last train park run of the year, with Santa and the Townsville brass band (closed-in shoes required).",
-        link: "https://allevents.in/railway-estate/running-day/200030968616240",
+        name: "Giant Christmas Party",
+        time: "Sat 5 Dec, 7pm–12am",
+        venue: "The Pavilion, The Ville Resort-Casino",
+        description: "Christmas dinner and dessert buffet with drinks package and live entertainment from Trent Bell; $199, 18+.",
+        link: "https://www.the-ville.com.au/whats-on/giant-christmas-party/",
       },
     ],
   },
   {
-    day: "Sunday 29 November",
+    day: "Sunday 6 December",
     items: [
       {
         name: "Willows Rotary Markets",
-        time: "Sun 29 Nov, 7:30am–11:30am",
+        time: "Sun 6 Dec, 7:30am–11:30am",
         venue: "Willows Shopping Centre carpark, Kirwan",
-        description: "Weekly Sunday market run by Rotary.",
+        description: "Weekly Rotary market with fresh produce and stalls.",
         link: "https://townsville.qld.gov.au/about-townsville/shopping-and-markets",
       },
       {
         name: "Cotters Market",
-        time: "Sun 29 Nov, 8:30am–1pm",
+        time: "Sun 6 Dec, 8:30am–1pm",
         venue: "Flinders Street, Townsville City",
-        description: "Weekly city market with local food, produce and crafts.",
+        description: "Townsville's weekly city market with produce, food and handmade goods.",
         link: "https://townsville.qld.gov.au/about-townsville/shopping-and-markets",
       },
       {
         name: "Magnetic Island Markets",
-        time: "Sun 29 Nov, 9am–2pm",
+        time: "Sun 6 Dec, 9am–2pm",
         venue: "Horseshoe Bay foreshore, Magnetic Island",
-        description: "Relaxed weekly beachside market on the island.",
+        description: "Weekly beachside market at Horseshoe Bay.",
         link: "https://whatson.townsville.qld.gov.au/events/magnetic-island-markets",
       },
       {
-        name: "Community Christmas Party",
-        time: "Sun 29 Nov, 4:30pm–7:30pm",
-        venue: "Northreach Baptist Church, 38 Canterbury Road, Kirwan",
-        description: "Free kids' activities including face painting, craft and a jumping castle, with a carols sing-along at 6pm.",
-        link: "https://allevents.in/thuringowa-central/community-christmas-party/200031002627817",
-      },
-      {
-        name: "Step into the Wonder of Christmas",
-        time: "Sun 29 Nov, 5:30pm",
-        venue: "St James' Cathedral, 36 Cleveland Terrace, Townsville",
-        description: "An evening of Advent and Christmas music from local choirs, with a nativity display and supper afterwards.",
-        link: "https://allevents.in/townsville/step-into-the-wonder-of-christmas/200031002627216",
+        name: "Carols by Candlelight",
+        time: "Sun 6 Dec, 4pm–8pm",
+        venue: "Riverway Complex, 20 Village Boulevard, Thuringowa Central",
+        description: "The council's free family carols night by the river.",
+        link: "https://whatson.townsville.qld.gov.au/events/carols-by-candlelight",
       },
     ],
   },
@@ -393,7 +386,7 @@ const Events = () => (
           check the official What's On Townsville calendar.
         </p>
         <p className="text-sm font-medium text-foreground mb-5">
-          Updated {formatUpdatedOn()} for the weekend of 27–29 November 2026.
+          Updated {formatUpdatedOn()} for the weekend of 4–6 December 2026.
         </p>
         <div className="space-y-6 mb-6">
           {WEEKEND_EVENTS.map(({ day, items }) => (
