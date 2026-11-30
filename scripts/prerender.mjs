@@ -137,7 +137,7 @@ function buildHead(seo, schemaHtml, routePath) {
   const robotsTags = `<meta name="robots" content="${robots}" />\n    <meta name="googlebot" content="${robots}" />`;
 
   const injected = [canonicalTag, robotsTags, schemaHtml].filter(Boolean).join("\n    ");
-  html = html.replace("</head>", `    ${injected}\n  </head>`);
+  html = html.replace("</head>", () => `    ${injected}\n  </head>`);
 
   return html;
 }
@@ -204,7 +204,7 @@ for (const routePath of orderedRoutes) {
 
   const html = buildHead(seo, schemaHtml, routePath).replace(
     '<div id="root"></div>',
-    `<div id="root">${bodyHtml}</div>`
+    () => `<div id="root">${bodyHtml}</div>`
   );
   const outPath = writeRouteFile(routePath, html);
   const schemaCount = (schemaHtml.match(/<script/g) || []).length;
@@ -237,7 +237,7 @@ for (const [from, to] of Object.entries(REDIRECTS)) {
 // ---- 4. 404 -----------------------------------------------------------------
 const { html: probeBodyHtml, seo: probeSeo } = await render(NOT_FOUND_PROBE);
 const probeH1 = probeBodyHtml.match(/<h1[^>]*>(.*?)<\/h1>/)?.[1] ?? null;
-const html404 = build404Head(probeSeo).replace('<div id="root"></div>', `<div id="root">${probeBodyHtml}</div>`);
+const html404 = build404Head(probeSeo).replace('<div id="root"></div>', () => `<div id="root">${probeBodyHtml}</div>`);
 writeFileSync(resolve(DIST, "404.html"), html404, "utf-8");
 console.log(`[prerender] 404 -> dist/404.html (h1: ${probeH1 ? "ok" : "MISSING"}, title: ${probeSeo?.title})`);
 
