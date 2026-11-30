@@ -495,9 +495,10 @@ const MagneticIslandDayTrip = () => {
                 <p className="text-muted-foreground leading-relaxed">
                   Beaches, coastal views and a small village centre. Rock wallabies are often
                   seen in the area around the old jetty and rocky foreshore. Do not approach,
-                  handle or chase wildlife, and do not offer unsuitable food — bread and
-                  avocado in particular can harm them. Observing from a distance is the safest
-                  option for both visitors and animals.
+                  handle or chase wildlife. Local wildlife carers advise not feeding the rock
+                  wallabies bread or avocado – and Queensland Parks asks visitors not to feed
+                  wildlife at all. Observing from a distance is the safest option for both
+                  visitors and animals.
                 </p>
               </div>
 
