@@ -321,7 +321,7 @@ const RainyDayActivities = () => (
             </h3>
             <p className="text-muted-foreground leading-relaxed mb-3">
               Not tourist attractions, but genuinely useful when rain settles in for hours. The main
-              options are Castletown, Stockland Townsville and Willows, and they cover meals,
+              options are Castletown, Townsville Shopping Centre (formerly Stockland) and Willows, and they cover meals,
               shopping, family downtime, undercover parking and cinema where applicable.
             </p>
             <p className="text-muted-foreground leading-relaxed">

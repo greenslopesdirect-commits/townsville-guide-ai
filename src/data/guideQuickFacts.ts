@@ -732,7 +732,7 @@ export const QUICK_FACTS_BY_PATH: Record<string, QuickFacts> = {
       "Choosing the right area can save more time than choosing between similar attractions.",
   },
   "/shopping": {
-    bestAllRoundCentre: "Stockland Townsville",
+    bestAllRoundCentre: "Townsville Shopping Centre (formerly Stockland)",
     bestWesternOption: "Willows",
     bestInnerCityCentre: "Castletown",
     bestForLocalBrowsing: "The CBD and Flinders Street",

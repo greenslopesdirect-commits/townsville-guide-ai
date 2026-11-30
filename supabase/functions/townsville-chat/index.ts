@@ -492,7 +492,7 @@ Casual & Family:
 Beachfront:
 • Longboard Bar & Grill (casual beachfront dining) - The Strand
   [View on Google Maps](https://www.google.com/maps/search/?api=1&query=Longboard+Bar+and+Grill+The+Strand+Townsville)
-• Shorehouse (seafood & grill, sunset views) - The Strand
+• Shorehouse (Asian-style dining facing the water; betel leaf, pork belly bao and its own butter chicken curry) - 118 The Strand
   [View on Google Maps](https://www.google.com/maps/search/?api=1&query=Shorehouse+The+Strand+North+Ward+Townsville)
 
 Cafés & Coffee:

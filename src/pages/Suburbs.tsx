@@ -373,7 +373,7 @@ const Suburbs = () => (
           <div>
             <h3 className="text-xl font-semibold mb-2">Aitkenvale</h3>
             <p className="text-muted-foreground leading-relaxed">
-              The main retail and services belt, home to Stockland Townsville. It is useful for
+              The main retail and services belt, home to Townsville Shopping Centre (formerly Stockland). It is useful for
               practical{" "}
               <Link to="/shopping" className="text-primary hover:underline">
                 shopping

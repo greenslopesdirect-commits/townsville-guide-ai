@@ -483,8 +483,8 @@ export const LISTINGS: Listing[] = [
     name: "endota spa Townsville",
     category: "beauty",
     area: "Suburban Townsville",
-    locality: "Stockland Townsville",
-    description: "A national day spa brand located inside Stockland shopping centre at Aitkenvale.",
+    locality: "Townsville Shopping Centre (formerly Stockland)",
+    description: "A national day spa brand located inside the shopping centre at Aitkenvale.",
     websitePending: true,
   },
   {

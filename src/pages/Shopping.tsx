@@ -27,7 +27,7 @@ const PATH = "/shopping";
 
 const TITLE = "Townsville Shopping Centres: Stockland, Castletown & Willows";
 const DESCRIPTION =
-  "Townsville shopping centres and where to shop: Stockland, Castletown and Willows, Flinders Street and CBD stores, Cotters Market and local markets.";
+  "Where to shop in Townsville: Townsville Shopping Centre (formerly Stockland), Castletown, Willows, Flinders Street, Cotters Market and local markets.";
 
 const COMPARISON = [
   {

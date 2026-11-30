@@ -281,10 +281,10 @@ const NorthShoreTownsville = () => {
               </CardContent>
             </Card>
 
-            <LocalInsightCard title="Pro-Tip: The Coffee Tree" variant="insight">
+            <LocalInsightCard title="Pro-Tip: Morning coffee" variant="insight">
               <p>
-                The Coffee Tree is the heartbeat of the morning here. It's a great 'Quiet Business' spot to sit 
-                with a laptop or meet a friend before heading to the nearby markets.
+                The Marketplace is the easy place to start a morning here: grab a coffee and meet a friend
+                before heading to the nearby markets.
               </p>
             </LocalInsightCard>
           </section>
