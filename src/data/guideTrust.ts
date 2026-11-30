@@ -788,7 +788,7 @@ export const GUIDE_TRUST_BY_PATH: Record<string, Partial<GuideTrustMeta>> = {
     officialSources: [
       {
         name: "Townsville Shopping Centre (formerly Stockland) — centre information",
-        url: "https://www.stockland.com.au/shopping-centres/centres/stockland-townsville",
+        url: "https://www.townsvilleshoppingcentre.com.au/",
       },
       {
         name: "Castletown Shopping World",
