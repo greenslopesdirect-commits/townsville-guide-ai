@@ -216,8 +216,8 @@ const MagneticIslandDayTrip = () => {
               <p className="mb-2">
                 Ferry fares, timetables, terminal parking, island buses, road access and
                 walking-track conditions can change. Check the passenger ferry, vehicle ferry,
-                Translink and Queensland Parks information before travelling. The Magnetic Island
-                ferry guide covers both ferry services.
+                Translink and Queensland Parks information before travelling. The passenger ferry takes about 20 minutes
+                from Breakwater Terminal; the vehicle ferry takes around 40 minutes from Ross Street.
               </p>
               <ul className="list-disc pl-5 space-y-1">
                 <li>
@@ -365,8 +365,8 @@ const MagneticIslandDayTrip = () => {
               <Link to="/townsville-airport" className="text-primary hover:underline">
                 Townsville Airport
               </Link>{" "}
-              guide. For terminals, crossing times, parking and booking detail,
-              see the Magnetic Island ferry guide.
+              guide. SeaLink says foot passengers do not need to pre-book, but to
+              arrive at least 20 minutes before departure.
             </p>
           </section>
 
@@ -419,8 +419,8 @@ const MagneticIslandDayTrip = () => {
               shorter, simpler days built around two or three stops.
             </p>
             <p className="text-muted-foreground leading-relaxed">
-              The vehicle ferry uses a different Townsville terminal and takes longer than the
-              passenger ferry, so check the Magnetic Island ferry guide before booking.
+              The vehicle ferry leaves from Ross Street in South Townsville, not Breakwater Terminal,
+              and takes around 40 minutes. Every vehicle must be booked ahead.
             </p>
           </section>
 
@@ -988,8 +988,9 @@ const MagneticIslandDayTrip = () => {
               <li>Do not assume alternative transport will be immediately available.</li>
             </ul>
             <p className="text-muted-foreground leading-relaxed">
-              The Magnetic Island ferry guide has more return-planning detail and operator timetable
-              links.
+              On SeaLink's standard timetable the last passenger ferry leaves the island at 10:00pm
+              Sunday to Tuesday and 11:00pm Wednesday to Saturday. Public holidays differ, so
+              confirm your sailing for the day. Times checked 30 November 2026.
             </p>
           </section>
 

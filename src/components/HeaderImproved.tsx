@@ -3,7 +3,7 @@ import { useState, useEffect, useRef } from "react";
 import { Menu, ChevronDown } from "lucide-react";
 import logo from "@/assets/townsvilleguide-logo.png";
 import { cn } from "@/lib/utils";
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 
 interface NavLinkItem {
@@ -263,10 +263,14 @@ const HeaderImproved = () => {
                   <span className="sr-only">Open menu</span>
                 </Button>
               </SheetTrigger>
-              <SheetContent side="right" className="w-[280px] sm:w-[320px] p-0">
+              <SheetContent
+                side="right"
+                className="w-[280px] sm:w-[320px] p-0"
+                aria-describedby={undefined}
+              >
                 <div className="flex flex-col h-full">
                   <div className="flex items-center justify-between p-4 border-b">
-                    <span className="font-semibold text-lg">Menu</span>
+                    <SheetTitle className="text-lg">Menu</SheetTitle>
                   </div>
                   <nav className="flex-1 overflow-y-auto py-4">
                     {[HOME_LINK, ...PRIMARY_LINKS].map((item) => (

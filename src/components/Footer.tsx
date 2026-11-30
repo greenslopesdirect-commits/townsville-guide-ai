@@ -124,7 +124,6 @@ const Footer = () => {
               <li><Link to="/riverway" className="hover:text-primary transition-colors">Riverway</Link></li>
               <li><Link to="/jezzine-barracks" className="hover:text-primary transition-colors">Jezzine Barracks</Link></li>
               <li><Link to="/bushland-beach" className="hover:text-primary transition-colors">Bushland Beach</Link></li>
-              <li><Link to="/guides/free-things" className="hover:text-primary transition-colors">Free Things to Do</Link></li>
               <li><Link to="/townsville-in-one-day" className="hover:text-primary transition-colors">Townsville in One Day</Link></li>
               <li><Link to="/townsville-without-a-car" className="hover:text-primary transition-colors">Townsville Without a Car</Link></li>
               <li><Link to="/weekend-cost-calculator" className="hover:text-primary transition-colors">Weekend Cost Calculator</Link></li>
