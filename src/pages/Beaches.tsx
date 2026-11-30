@@ -73,7 +73,7 @@ const COMPARISON = [
   {
     beach: "Bushland Beach",
     bestFor: "Foreshore, picnic, local atmosphere",
-    swimming: "Check current official status",
+    swimming: "No lifeguards or stinger nets",
     car: "Yes",
     feel: "Suburban and local",
     to: "/bushland-beach",
@@ -500,8 +500,8 @@ const Beaches = () => {
                   walk, somewhere to eat a picnic and open coastal views in the late afternoon.
                 </p>
                 <p>
-                  It is not automatically a recommended swimming beach. Use current Council
-                  information for patrol and net status before deciding to swim. See our{" "}
+                  Bushland Beach has no lifeguards and no stinger nets, so it is not a place to swim in
+                  stinger season. See our{" "}
                   <Link to="/bushland-beach" className="text-primary underline underline-offset-2 font-medium">
                     Bushland Beach guide
                   </Link>{" "}

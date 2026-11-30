@@ -218,10 +218,7 @@ const BushlandBeach = () => {
                 <div>
                   <h2 className="text-lg font-bold mb-2 text-amber-900">Duncan's Local Tip</h2>
                   <p className="text-amber-900/90 leading-relaxed text-sm">
-                    This is genuinely one of my favourite beaches in Townsville. When the tide goes
-                    out, it goes way out — leaving a huge stretch of flat, firm sand that's perfect
-                    for the dog to run properly and for the kids to explore without anyone needing
-                    to worry about deep water close by.
+                    The fenced off-leash area at Peggy Banfield Park is where my dog gets a proper run.
                   </p>
                 </div>
               </div>

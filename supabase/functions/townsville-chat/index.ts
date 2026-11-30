@@ -466,7 +466,7 @@ RESTAURANTS, CAFÉS & BARS
 Upscale Dining:
 • JAM Corner (award-winning modern Australian) - Palmer Street, South Townsville
   [View on Google Maps](https://www.google.com/maps/search/?api=1&query=JAM+Corner+Palmer+Street+South+Townsville)
-• A Touch of Salt (modern Australian, local produce, waterfront) - The Strand
+• A Touch of Salt (polished modern Australian, by Ross Creek) - Ogden Street, Townsville City
   [View on Google Maps](https://www.google.com/maps/search/?api=1&query=A+Touch+of+Salt+Restaurant+Townsville)
 • Watermark Restaurant (fine dining, waterfront) - Palmer Street
   [View on Google Maps](https://www.google.com/maps/search/?api=1&query=Watermark+Restaurant+Palmer+Street+Townsville)
@@ -490,8 +490,6 @@ Beachfront:
 Cafés & Coffee:
 • Juliettes Gelateria (popular café, pet-friendly) - The Strand
   [View on Google Maps](https://www.google.com/maps/search/?api=1&query=Juliettes+Gelateria+The+Strand+North+Ward+Townsville)
-• Hoi Polloi Café (specialty coffee, brunch) - Townsville
-  [View on Google Maps](https://www.google.com/maps/search/?api=1&query=Hoi+Polloi+Cafe+Townsville)
 • Coffee Dominion (local roaster) - Townsville
   [View on Google Maps](https://www.google.com/maps/search/?api=1&query=Coffee+Dominion+Townsville)
 • Betty Blue & The Lemon Tart (French-inspired café) - Townsville

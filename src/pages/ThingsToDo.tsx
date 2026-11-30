@@ -138,6 +138,25 @@ const ATTRACTIONS = [
   },
 ];
 
+const RELATED = [
+  { name: "First Time in Townsville", to: "/first-time-in-townsville", text: "Orientation and planning for a first visit." },
+  { name: "Townsville in One Day", to: "/townsville-in-one-day", text: "A realistic single-day itinerary." },
+  { name: "The Strand", to: "/the-strand", text: "Waterfront, Rockpool, Water Park and beaches." },
+  { name: "Castle Hill", to: "/castle-hill", text: "Townsville's main lookout, by car or on foot." },
+  { name: "Magnetic Island Day Trip", to: "/guides/magnetic-island-day-trip", text: "Planning a full island day." },
+  { name: "Townsville with Kids", to: "/townsville-with-kids", text: "Family days out, water play and wildlife." },
+  { name: "Free Things to Do", to: "/guides/free-things", text: "No-cost options across the city." },
+  { name: "Townsville Without a Car", to: "/townsville-without-a-car", text: "What works on foot, bus and ferry." },
+  { name: "Riverway", to: "/riverway", text: "Free lagoons, parkland and a gallery." },
+  { name: "Jezzine Barracks", to: "/jezzine-barracks", text: "Free heritage and coastal walking at Kissing Point." },
+  { name: "Townsville Beaches", to: "/beaches", text: "Which beaches suit swimming, walking or a picnic." },
+  { name: "Beat the Heat", to: "/guides/beat-the-heat", text: "How to structure a comfortable hot day." },
+  { name: "Rainy Day Activities", to: "/guides/rainy-day-activities", text: "Indoor and wet-weather options." },
+  { name: "Paluma Day Trip", to: "/guides/paluma-day-trip", text: "Rainforest, lookouts and the mountain drive." },
+  { name: "Dog-Friendly Townsville", to: "/dog-friendly", text: "Off-leash areas, dog beaches and pet-friendly cafés." },
+  { name: "Reef HQ Status", to: "/reef-hq-townsville", text: "Current closure status for the Great Barrier Reef Aquarium." },
+];
+
 const faqs = [
   {
     q: "What are the best things to do in Townsville?",
@@ -395,6 +414,24 @@ const ThingsToDo = () => (
         </Accordion>
       </section>
 
+      <section className="mb-4">
+        <h2 className="text-2xl font-bold mb-4">Related guides</h2>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {RELATED.map((r) => (
+            <Link
+              key={r.to}
+              to={r.to}
+              className="block bg-card rounded-xl p-5 border hover:border-primary hover:shadow-md transition"
+            >
+              <h3 className="font-semibold text-foreground mb-1 flex items-center gap-1.5">
+                {r.name}
+                <ArrowRight className="w-4 h-4 text-primary" aria-hidden="true" />
+              </h3>
+              <p className="text-sm text-muted-foreground">{r.text}</p>
+            </Link>
+          ))}
+        </div>
+      </section>
     </div>
 
     <FoundingPartnerCTA />
