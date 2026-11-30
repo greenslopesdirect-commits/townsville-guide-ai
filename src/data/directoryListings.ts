@@ -160,15 +160,6 @@ export interface Listing {
 export const LISTINGS: Listing[] = [
   // --- Eat & Drink ---
   {
-    name: "Seasoned",
-    category: "eat-drink",
-    area: "South Townsville",
-    locality: "Palmer Street",
-    description:
-      "A Palmer Street restaurant with a menu that changes through the year. Suits a special-occasion dinner; booking ahead is sensible.",
-    websitePending: true,
-  },
-  {
     name: "A Touch of Salt",
     category: "eat-drink",
     area: "Townsville CBD",
@@ -240,10 +231,10 @@ export const LISTINGS: Listing[] = [
   {
     name: "Townsville Yacht Club",
     category: "eat-drink",
-    area: "Townsville CBD",
-    locality: "Sir Leslie Thiess Drive",
+    area: "South Townsville",
+    locality: "Plume Street",
     description:
-      "Casual waterfront dining and drinks near the marina, a short walk from the CBD and the Breakwater ferry terminal.",
+      "Casual waterfront dining and drinks beside the marina in South Townsville.",
     website: "https://www.townsvilleyachtclub.com.au/",
   },
 
@@ -269,10 +260,10 @@ export const LISTINGS: Listing[] = [
   {
     name: "Rydges Southbank Townsville",
     category: "accommodation",
-    area: "Townsville CBD",
-    locality: "Palmer Street end of the CBD",
+    area: "South Townsville",
+    locality: "Palmer Street",
     description:
-      "A central hotel close to Palmer Street dining and the stadium. Suits business trips or visitors who want to walk to most things.",
+      "A hotel on Palmer Street, close to its dining and the stadium. Suits business trips or visitors who want to walk to most things.",
     website: "https://www.rydges.com/accommodation/townsville-qld/townsville/",
   },
   {

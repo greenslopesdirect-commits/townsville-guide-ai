@@ -468,17 +468,15 @@ Upscale Dining:
   [View on Google Maps](https://www.google.com/maps/search/?api=1&query=JAM+Corner+Palmer+Street+South+Townsville)
 • A Touch of Salt (polished modern Australian, by Ross Creek) - Ogden Street, Townsville City
   [View on Google Maps](https://www.google.com/maps/search/?api=1&query=A+Touch+of+Salt+Restaurant+Townsville)
-• Watermark Restaurant (fine dining, waterfront) - Palmer Street
-  [View on Google Maps](https://www.google.com/maps/search/?api=1&query=Watermark+Restaurant+Palmer+Street+Townsville)
+• The Watermark (modern Australian, water views) - The Strand
+  [View on Google Maps](https://www.google.com/maps/search/?api=1&query=The+Watermark+72+The+Strand+Townsville)
 
 Casual & Family:
-• Cactus Jack's (Mexican, lively atmosphere) - Flinders Street, Townsville City
-  [View on Google Maps](https://www.google.com/maps/search/?api=1&query=Cactus+Jacks+Flinders+Street+Townsville)
-• The Courtyard (gourmet burgers, live music, trendy) - Flinders Street East
-  [View on Google Maps](https://www.google.com/maps/search/?api=1&query=The+Courtyard+Flinders+Street+East+Townsville)
-• Hog's Breath Café (steaks, family-friendly) - Townsville
-  [View on Google Maps](https://www.google.com/maps/search/?api=1&query=Hogs+Breath+Cafe+Townsville)
-• Grill'd (healthy burgers) - Aitkenvale & City
+• Cactus Jack's (Mexican, lively atmosphere) - Palmer Street, South Townsville
+  [View on Google Maps](https://www.google.com/maps/search/?api=1&query=Cactus+Jacks+Palmer+Street+South+Townsville)
+• Hog's Breath Café (steaks, family-friendly) - Cannon Park, High Range Drive
+  [View on Google Maps](https://www.google.com/maps/search/?api=1&query=Hogs+Breath+Cafe+Cannon+Park+Townsville)
+• Grill'd (healthy burgers) - Palmer Street and Fairfield Central
   [View on Google Maps](https://www.google.com/maps/search/?api=1&query=Grilld+Townsville)
 
 Beachfront:
@@ -490,22 +488,12 @@ Beachfront:
 Cafés & Coffee:
 • Juliettes Gelateria (popular café, pet-friendly) - The Strand
   [View on Google Maps](https://www.google.com/maps/search/?api=1&query=Juliettes+Gelateria+The+Strand+North+Ward+Townsville)
-• Coffee Dominion (local roaster) - Townsville
-  [View on Google Maps](https://www.google.com/maps/search/?api=1&query=Coffee+Dominion+Townsville)
-• Betty Blue & The Lemon Tart (French-inspired café) - Townsville
-  [View on Google Maps](https://www.google.com/maps/search/?api=1&query=Betty+Blue+and+The+Lemon+Tart+Townsville)
-• Hopscotch Café (brunch spot) - Townsville
-  [View on Google Maps](https://www.google.com/maps/search/?api=1&query=Hopscotch+Cafe+Townsville)
-• Bakehouse on Eyre (bakery café) - Townsville
-  [View on Google Maps](https://www.google.com/maps/search/?api=1&query=Bakehouse+on+Eyre+Townsville)
+• Dominion Coffee Roasters, also known as Coffee Dominion (coffee roastery) - 40 Perkins Street West, Railway Estate
+  [View on Google Maps](https://www.google.com/maps/search/?api=1&query=Dominion+Coffee+Roasters+Railway+Estate)
 
 Asian:
-• Shibui Yakitori (Japanese) - Townsville
-  [View on Google Maps](https://www.google.com/maps/search/?api=1&query=Shibui+Yakitori+Townsville)
 • Wild Rice Laos & Thai - Townsville
   [View on Google Maps](https://www.google.com/maps/search/?api=1&query=Wild+Rice+Laos+Thai+Townsville)
-• Viet De Lite (Vietnamese) - Townsville
-  [View on Google Maps](https://www.google.com/maps/search/?api=1&query=Viet+De+Lite+Townsville)
 • GYO Japanese - Townsville
   [View on Google Maps](https://www.google.com/maps/search/?api=1&query=GYO+Japanese+Townsville)
 • Coo.King BBQ & Hotpot (Asian dining) - Townsville
@@ -595,17 +583,17 @@ ACCOMMODATION
   [View on Google Maps](https://www.google.com/maps/search/?api=1&query=Aquarius+on+the+Beach+Townsville)
 • Hotel Grand Chancellor (city hotel, rooftop views) - Townsville CBD
   [View on Google Maps](https://www.google.com/maps/search/?api=1&query=Hotel+Grand+Chancellor+Townsville)
-• Quest Townsville (serviced apartments) - Palmer Street
-  [View on Google Maps](https://www.google.com/maps/search/?api=1&query=Quest+Townsville+Palmer+Street)
+• Quest Townsville on Eyre (serviced apartments) - Leichhardt Street, North Ward
+  [View on Google Maps](https://www.google.com/maps/search/?api=1&query=Quest+Townsville+on+Eyre+North+Ward)
 • Oaks Townsville Gateway Suites (serviced apartments) - Townsville
   [View on Google Maps](https://www.google.com/maps/search/?api=1&query=Oaks+Townsville+Gateway+Suites)
-• BIG4 Rowes Bay Holiday Park (beachfront, cabins) - Rowes Bay
-  [View on Google Maps](https://www.google.com/maps/search/?api=1&query=BIG4+Rowes+Bay+Holiday+Park+Townsville)
-• Discovery Parks – Townsville - Townsville
+• BIG4 Tasman Holiday Parks – Rowes Bay (beachfront, cabins) - Heatleys Parade, Belgian Gardens
+  [View on Google Maps](https://www.google.com/maps/search/?api=1&query=BIG4+Tasman+Holiday+Parks+Rowes+Bay)
+• Discovery Parks – Townsville (cabins and camping) - University Road, Wulguru
   [View on Google Maps](https://www.google.com/maps/search/?api=1&query=Discovery+Parks+Townsville)
 • Rambutan Resort (boutique) - Townsville
   [View on Google Maps](https://www.google.com/maps/search/?api=1&query=Rambutan+Resort+Townsville)
-• Mercure Townsville - Townsville
+• Mercure Townsville (hotel) - Woolcock Street, Currajong
   [View on Google Maps](https://www.google.com/maps/search/?api=1&query=Mercure+Townsville)
 
 ====================================================
