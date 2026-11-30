@@ -1,31 +1,31 @@
 import { Link } from "react-router-dom";
-import { ArrowLeft, MapPin, Dog, ShieldAlert, TreePine, Users, Quote } from "lucide-react";
+import { ArrowLeft, MapPin, Dog, ShieldAlert, TreePine, Users, Quote, Bus, Waves } from "lucide-react";
 import SEOHead from "@/components/SEOHead";
 import { Button } from "@/components/ui/button";
 import StingerSeasonNote from "@/components/StingerSeasonNote";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
+
+const COUNCIL_PARK = "https://www.townsville.qld.gov.au/facilities-and-recreation/parks-beaches-and-community-venues/popular-parks-and-playgrounds/parks/peggy-banfield-park";
+const COUNCIL_DOGS = "https://www.townsville.qld.gov.au/community-support/pets-and-animals/off-leash-areas";
+const COUNCIL_NETS = "https://www.townsville.qld.gov.au/facilities-and-recreation/parks-beaches-and-community-venues/lifeguard-hours-and-stinger-nets";
+const TIDES = "https://www.msq.qld.gov.au/tides";
+const BUS_233 = "https://jp.translink.com.au/plan-your-journey/timetables/bus/V/233";
 
 const faqs = [
   {
     q: "Is Bushland Beach good for swimming?",
-    a: "Bushland Beach is not automatically a recommended swimming beach. There's no permanently patrolled or netted swimming area documented here the way there is at The Strand, so treat it as unpatrolled. Check current Townsville City Council information on patrol and net status before deciding to swim, particularly during stinger season (November–May).",
+    a: "Treat it as a walking beach rather than a swimming beach. Townsville City Council lists no lifeguards and no stinger nets at Bushland Beach. For a netted swim, Council puts stinger nets at The Strand, Pallarenda, Balgal Beach, and Horseshoe Bay and Picnic Bay on Magnetic Island.",
   },
   {
     q: "Is Bushland Beach dog-friendly?",
-    a: "Yes. Peggy Banfield Park at Bushland Beach combines fenced dog exercise areas with a playground, toilets, barbecues and pathways, so you can run a family and dog outing side by side without the kids and dogs needing to share the same fenced space. Check current Council signage for on-leash and off-leash zones on the day.",
+    a: "Yes, with a distinction. Peggy Banfield Park has two fully fenced off-leash areas, one for all dogs and one for small dogs only, with seating in both. The beach itself is not on Council's list of off-leash areas, so keep your dog on a lead on the sand.",
   },
   {
     q: "What is there to do at Bushland Beach?",
-    a: "It's a suburban foreshore rather than a visitor attraction — the appeal is the local beach lifestyle. At low tide the water pulls well back, opening up a wide, flat stretch of sand that's great for letting a dog run properly or for kids to explore safely away from deep water. Peggy Banfield Park adds a playground and barbecue facilities for a longer family outing.",
+    a: "Walk the wide sand around low tide, then use Peggy Banfield Park: junior and senior playgrounds, a basketball court, a skate park, an exercise trail, a sports field, barbecues and shaded seating. It's a local foreshore rather than a visitor attraction.",
   },
   {
     q: "How does Bushland Beach compare to Saunders Beach or Pallarenda?",
-    a: "All three sit along Townsville's Northern Beaches corridor and share a car-dependent, residential feel rather than a central-visitor one. Bushland Beach is the most suburban of the three — a local foreshore attached to a residential community — while Pallarenda is known for its off-leash dog zones and Saunders Beach for its quieter, more remote stretch of sand. See our Saunders Beach and Beaches guides for the comparison.",
+    a: "Bushland Beach is the most suburban of the three, with a large council park attached to a residential community. Saunders Beach, further north, is quieter, and like Bushland has no lifeguards or stinger nets. Pallarenda is closer to the city, has stinger nets in season and has Council's off-leash dog beach.",
   },
 ];
 
@@ -56,7 +56,7 @@ const BushlandBeach = () => {
     <>
       <SEOHead
         title="Bushland Beach, Townsville: Low Tide, Dogs & Swimming"
-        description="Bushland Beach, Townsville: wide low-tide sand, Peggy Banfield Park's dog areas and playground, and swimming cautions. Northern beaches tips."
+        description="Bushland Beach, Townsville: low-tide sand, Peggy Banfield Park's playgrounds, BBQs and fenced dog areas, parking, bus 233 and stinger season."
         canonical="https://www.townsvilleguide.com.au/bushland-beach"
       />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
@@ -103,8 +103,8 @@ const BushlandBeach = () => {
             <p className="text-lg text-foreground leading-relaxed">
               Bushland Beach is a residential coastal community on the northern edge of Townsville,
               one of the city's Northern Beaches. This guide covers the beach itself: the wide
-              sand at low tide, Peggy Banfield Park's dog areas and playground, and whether it's a
-              safe place to swim (it's unpatrolled, so check Council information first). It's a
+              sand at low tide, Peggy Banfield Park, dog rules, how to get there, and why this is not
+              the place for a swim (no lifeguards, no stinger nets). It's a
               suburban foreshore rather than a visitor destination — the appeal is the local beach
               lifestyle: a grassed foreshore, an easy walk, somewhere to eat a picnic, and open
               coastal views that are especially good in the late afternoon. For more ideas, see our guide to <Link to="/things-to-do" className="text-primary hover:underline">things to do in Townsville</Link>.
@@ -118,14 +118,96 @@ const BushlandBeach = () => {
               <h2 className="text-2xl font-bold mb-4 flex items-center gap-2 text-foreground">
                 <Users className="w-5 h-5 text-primary" aria-hidden="true" /> Peggy Banfield Park
               </h2>
+              <p className="text-muted-foreground leading-relaxed mb-4">
+                The park at 11 Lionel Turner Drive is the reason many families come to Bushland
+                Beach. It is big enough to fill a morning on its own, and the junior playground was
+                built to be inclusive: concrete paths lead onto rubber softfall, and a fenced
+                section has ground-level play panels alongside slides, rockers and swings.
+              </p>
+              <h3 className="font-semibold text-foreground mb-2">Facilities</h3>
+              <ul className="list-disc pl-5 space-y-1 text-muted-foreground mb-4">
+                <li><strong className="text-foreground">Toilets:</strong> yes, including accessible toilets</li>
+                <li><strong className="text-foreground">Barbecues and picnics:</strong> barbecues, shelters, benches and picnic seating</li>
+                <li><strong className="text-foreground">Shade:</strong> shaded seating areas and shelters; bring a hat for the open ground and the beach</li>
+                <li><strong className="text-foreground">Play:</strong> junior and senior playgrounds with a sit-in spinner, seesaw, play towers and climbing ropes</li>
+                <li><strong className="text-foreground">Sport:</strong> basketball court, skate park, sports field, exercise trail and equipment, bike path</li>
+                <li><strong className="text-foreground">Access:</strong> concrete pathways and wheelchair access</li>
+                <li><strong className="text-foreground">Parking:</strong> off-street parking at the park</li>
+              </ul>
+              <p className="text-sm text-muted-foreground">
+                Source:{" "}
+                <a href={COUNCIL_PARK} target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-2">
+                  Council's Peggy Banfield Park page
+                </a>
+                . Larger events can be booked through Council's open space bookings.
+              </p>
+            </section>
+
+            {/* Dog rules */}
+            <section>
+              <h2 className="text-2xl font-bold mb-4 flex items-center gap-2 text-foreground">
+                <Dog className="w-5 h-5 text-primary" aria-hidden="true" /> Dog Rules
+              </h2>
               <p className="text-muted-foreground leading-relaxed mb-3">
-                The local hub for a Bushland Beach outing. Where current Council information confirms
-                it, the park combines fenced dog exercise areas with a playground, toilets, barbecues,
-                pathways and family recreation facilities.
+                Off the lead is allowed inside the two fenced areas at Peggy Banfield Park: one
+                for dogs generally and a separate one for small dogs only. The beach itself is not
+                one of Council's off-leash areas, so dogs stay on a lead on the sand.
+              </p>
+              <ul className="list-disc pl-5 space-y-1 text-muted-foreground mb-3">
+                <li>Leash your dog before entering the off-leash area and when leaving it</li>
+                <li>Keep it under effective or voice control at all times</li>
+                <li>Clean up and use the bins; fill any holes your dog digs</li>
+                <li>Remove a dog that becomes aggressive or bothers others</li>
+              </ul>
+              <p className="text-sm text-muted-foreground">
+                <a href={COUNCIL_DOGS} target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-2">
+                  Council off-leash areas and rules
+                </a>
+                . For a beach where dogs can run free, see Pallarenda in our{" "}
+                <Link to="/dog-friendly" className="text-primary underline underline-offset-2">
+                  dog-friendly guide
+                </Link>
+                .
+              </p>
+            </section>
+
+            {/* Tides */}
+            <section>
+              <h2 className="text-2xl font-bold mb-4 flex items-center gap-2 text-foreground">
+                <Waves className="w-5 h-5 text-primary" aria-hidden="true" /> Best Tides to Visit
+              </h2>
+              <p className="text-muted-foreground leading-relaxed mb-3">
+                Come around low tide. The water pulls a long way back here and leaves a broad, firm
+                flat that is easy to walk. Near high tide there is far less sand to use.
               </p>
               <p className="text-muted-foreground leading-relaxed">
-                Children and dogs don't need to share the same fenced exercise space — run them as
-                separate parts of the outing, then regroup for a picnic or a barbecue afterward.
+                Tide times shift every day, so look up Townsville in{" "}
+                <a href={TIDES} target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-2">
+                  Maritime Safety Queensland's tide tables
+                </a>{" "}
+                before you drive out. On a long walk, watch for the water returning, and aim for
+                early morning or late afternoon in the hotter months.
+              </p>
+            </section>
+
+            {/* Getting there */}
+            <section>
+              <h2 className="text-2xl font-bold mb-4 flex items-center gap-2 text-foreground">
+                <Bus className="w-5 h-5 text-primary" aria-hidden="true" /> Getting There and Parking
+              </h2>
+              <p className="text-muted-foreground leading-relaxed mb-3">
+                <strong className="text-foreground">By car:</strong> Bushland Beach is north of the
+                city, reached by Mount Low Parkway off the Bruce Highway. Set your map to Peggy
+                Banfield Park, 11 Lionel Turner Drive, and use the park's off-street parking.
+              </p>
+              <p className="text-muted-foreground leading-relaxed">
+                <strong className="text-foreground">By bus:</strong> Translink{" "}
+                <a href={BUS_233} target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-2">
+                  route 233
+                </a>{" "}
+                runs between Townsville Shopping Centre in Aitkenvale and Bushland Beach, via North
+                Shore. It has stops on Mount Low Parkway, including near Lionel Turner Drive. Check
+                the timetable for your day, especially for the trip home.
               </p>
             </section>
 
@@ -152,23 +234,24 @@ const BushlandBeach = () => {
                   <ShieldAlert className="w-5 h-5 text-amber-700 dark:text-amber-300" />
                 </div>
                 <div>
-                  <h2 className="text-lg font-semibold text-foreground mb-1">Swimming & Safety</h2>
-                  <p className="text-foreground/80 leading-relaxed">
-                    Bushland Beach is not automatically a recommended swimming beach. Use current{" "}
-                    <a
-                      href="https://www.townsville.qld.gov.au/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="underline font-medium"
-                    >
-                      Townsville City Council
+                  <h2 className="text-lg font-semibold text-foreground mb-1">Swimming and Stinger Season</h2>
+                  <p className="text-foreground/80 leading-relaxed mb-3">
+                    <strong>No lifeguards and no stinger nets.</strong> That is{" "}
+                    <a href={COUNCIL_NETS} target="_blank" rel="noopener noreferrer" className="underline font-medium">
+                      Council's current listing
                     </a>{" "}
-                    information for patrol and net status before deciding to swim, especially during
-                    stinger season (November–May). If you are unsure, treat the water as unprotected and stay out of it in stinger season. See our{" "}
+                    for Bushland Beach. Stinger season runs from November to May, and marine
+                    stingers can be present outside those months too, so stay out of the water in
+                    season.
+                  </p>
+                  <p className="text-foreground/80 leading-relaxed">
+                    Estuarine crocodiles live in parts of the Townsville region's coast, so be
+                    croc-wise near creeks and murky water. If you want a swim, choose a netted
+                    beach and read our{" "}
                     <Link to="/guides/stinger-safety" className="underline font-medium">
                       Stinger Safety guide
                     </Link>{" "}
-                    for the full picture.
+                    first.
                   </p>
                 </div>
               </div>
@@ -234,14 +317,14 @@ const BushlandBeach = () => {
             {/* FAQ */}
             <section className="bg-card rounded-xl p-6 border">
               <h2 className="text-2xl font-bold mb-4 text-foreground">Frequently Asked Questions</h2>
-              <Accordion type="single" collapsible className="w-full">
-                {faqs.map((f, i) => (
-                  <AccordionItem key={i} value={`item-${i}`}>
-                    <AccordionTrigger className="text-left">{f.q}</AccordionTrigger>
-                    <AccordionContent className="text-muted-foreground">{f.a}</AccordionContent>
-                  </AccordionItem>
+              <div className="space-y-4">
+                {faqs.map((f) => (
+                  <div key={f.q}>
+                    <h3 className="font-semibold text-foreground mb-1">{f.q}</h3>
+                    <p className="text-muted-foreground leading-relaxed">{f.a}</p>
+                  </div>
                 ))}
-              </Accordion>
+              </div>
             </section>
 
             {/* Map Button */}
