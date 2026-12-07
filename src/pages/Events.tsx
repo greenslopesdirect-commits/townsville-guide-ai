@@ -60,7 +60,7 @@ const ALSO_ON: WeekendItem[] = [
     name: "Perc Tucker Regional Gallery exhibitions",
     time: "Until Sun 17 Jan 2027",
     place: "Perc Tucker Regional Gallery",
-    description: "Four exhibitions, including EV2 Sportswear: The Short Family Collection and Young Indigenous Printmakers, are open with no booking needed.",
+    description: "Five exhibitions, including EV2 Sportswear: The Short Family Collection and Young Indigenous Printmakers, with no booking needed. The gallery is closed from 5pm Thu 24 Dec 2026 until 10am Tue 5 Jan 2027.",
     link: "https://www.townsville.qld.gov.au/facilities-and-recreation/theatres-and-galleries/perc-tucker-regional-gallery/exhibitions",
     start: "2026-10-31",
     end: "2027-01-17",
