@@ -42,7 +42,7 @@ const PAGES = [
   { path: "/things-to-do",                        source: "src/pages/ThingsToDo.tsx",                  changefreq: "weekly",  priority: "0.9" },
   { path: "/beaches",                             source: "src/pages/Beaches.tsx",                     changefreq: "weekly",  priority: "0.9" },
   { path: "/food",                                source: "src/pages/FoodDrink.tsx",                   changefreq: "weekly",  priority: "0.9" },
-  { path: "/events",                              source: "src/pages/Events.tsx",                      changefreq: "daily",   priority: "0.8" },
+  { path: "/events",                              source: "src/pages/Events.tsx", data: "supabase/functions/_shared/thisWeekend.ts", changefreq: "daily",   priority: "0.8" },
   { path: "/dog-friendly",                        source: "src/pages/DogFriendly.tsx",                 changefreq: "weekly",  priority: "0.7" },
   { path: "/shopping",                            source: "src/pages/Shopping.tsx",                    changefreq: "weekly",  priority: "0.7" },
   { path: "/nature",                              source: "src/pages/Nature.tsx",                      changefreq: "weekly",  priority: "0.7" },
@@ -115,7 +115,9 @@ function buildXml() {
       missing.push(`${p.path} -> ${p.source}`);
       return null;
     }
-    const lastmod = lastmodFor(abs);
+    // A page whose content lives in a separate data file takes the newer of the two dates.
+    const dates = [lastmodFor(abs), ...(p.data ? [lastmodFor(resolve(ROOT, p.data))] : [])];
+    const lastmod = dates.sort().at(-1);
     return `  <url>
     <loc>${SITE}${p.path}</loc>
     <lastmod>${lastmod}</lastmod>
