@@ -139,5 +139,13 @@ ${entries.join("\n")}
 }
 
 const xml = buildXml();
-writeFileSync(OUTPUT, xml, "utf8");
-console.log(`[sitemap] Wrote ${PAGES.length} URLs -> ${OUTPUT}`);
+
+// The publish sandbox does not have the real git history, so every page comes out with the build
+// date. When all dates are identical, keep the committed sitemap, which was generated with history.
+const distinctDates = new Set(xml.match(/<lastmod>[^<]+/g));
+if (distinctDates.size === 1 && existsSync(OUTPUT)) {
+  console.log("[sitemap] No usable git history; keeping the committed sitemap.xml");
+} else {
+  writeFileSync(OUTPUT, xml, "utf8");
+  console.log(`[sitemap] Wrote ${PAGES.length} URLs -> ${OUTPUT}`);
+}
