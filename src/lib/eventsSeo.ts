@@ -17,16 +17,21 @@ const todayInTownsville = (): string =>
     day: "2-digit",
   }).format(new Date());
 
-/** "30 Oct–1 Nov" across months, "23–25 Oct" within one month. */
-const formatRange = (from: string, to: string): string => {
+const LONG_MONTHS = [
+  "January", "February", "March", "April", "May", "June",
+  "July", "August", "September", "October", "November", "December",
+];
+
+/** "30 Oct–1 Nov" across months, "23–25 Oct" within one month. Pass LONG_MONTHS for full names. */
+const formatRange = (from: string, to: string, months: string[] = MONTHS): string => {
   const [, fm, fd] = from.split("-").map(Number);
   const [, tm, td] = to.split("-").map(Number);
-  return fm === tm ? `${fd}–${td} ${MONTHS[fm - 1]}` : `${fd} ${MONTHS[fm - 1]}–${td} ${MONTHS[tm - 1]}`;
+  return fm === tm ? `${fd}–${td} ${months[fm - 1]}` : `${fd} ${months[fm - 1]}–${td} ${months[tm - 1]}`;
 };
 
 /**
  * Title and meta description for /events. While the weekend list in thisWeekend.ts is current (same
- * rule as the weekend section) the description names the weekend; otherwise it is generic.
+ * rule as the weekend section) the title and description name the weekend; otherwise both are generic.
  * Evaluated at build time for the prerendered HTML and again in the browser.
  */
 export const getEventsSeo = (
@@ -39,7 +44,7 @@ export const getEventsSeo = (
 
   const range = formatRange(data.from, data.to);
   return {
-    title: TITLE,
+    title: `What's On in Townsville This Weekend, ${formatRange(data.from, data.to, LONG_MONTHS)}`,
     description: `This weekend in Townsville (${range}): events, outdoor markets and what's on at The Strand, with times, venues and links. Updated weekly.`,
   };
 };
