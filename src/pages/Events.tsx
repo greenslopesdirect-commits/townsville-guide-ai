@@ -40,6 +40,33 @@ const WHATS_ON_URL = "https://whatson.townsville.qld.gov.au/";
 // The description names the weekend while thisWeekend.ts is up to date; generic wording otherwise.
 const { title: TITLE, description: DESCRIPTION } = getEventsSeo();
 
+/**
+ * Longer-running events listed under the weekend box. Edit alongside thisWeekend.ts each week.
+ * Each one is hidden once its `until` date has passed.
+ */
+const ALSO_ON = [
+  {
+    name: "Townsville City Lights",
+    time: "Tue 1 – Thu 31 Dec",
+    place: "Townsville CBD (Flinders Street, Sacred Heart Cathedral, St James Cathedral and more)",
+    description: "Window displays, a Gratitude Tree and lit-up churches to wander past around the CBD all December.",
+    link: "https://stablenq.com.au/townsville-city-lights",
+    until: "2026-12-31",
+  },
+  {
+    name: "Perc Tucker Regional Gallery exhibitions",
+    time: "Until Sun 17 Jan 2027",
+    place: "Perc Tucker Regional Gallery",
+    description: "Four exhibitions, including EV2 Sportswear: The Short Family Collection and Young Indigenous Printmakers, are open with no booking needed.",
+    link: "https://www.townsville.qld.gov.au/facilities-and-recreation/theatres-and-galleries/perc-tucker-regional-gallery/exhibitions",
+    until: "2027-01-17",
+  },
+];
+
+/** Today's date in Townsville as YYYY-MM-DD. */
+const TODAY = new Intl.DateTimeFormat("en-CA", { timeZone: "Australia/Brisbane" }).format(new Date());
+const CURRENT_ALSO_ON = ALSO_ON.filter((e) => TODAY <= e.until);
+
 const EVENT_TYPES = [
   {
     icon: Trophy,
@@ -286,6 +313,34 @@ const Events = () => (
 
       {/* Weekly section: edit supabase/functions/_shared/thisWeekend.ts, nothing here. */}
       <ThisWeekendInTownsville />
+
+      {CURRENT_ALSO_ON.length > 0 && (
+        <section className="mb-8">
+          <h2 className="text-2xl font-bold mb-4">Also on around town</h2>
+          <div className="space-y-4">
+            {CURRENT_ALSO_ON.map((e) => (
+              <article key={e.name} className="rounded-xl border bg-card p-5">
+                <h3 className="font-semibold text-foreground mb-1.5">{e.name}</h3>
+                <p className="text-sm font-medium text-foreground">{e.time}</p>
+                <p className="text-sm text-muted-foreground flex items-start gap-1.5 mb-2">
+                  <MapPin className="w-4 h-4 mt-0.5 shrink-0" aria-hidden="true" />
+                  {e.place}
+                </p>
+                <p className="text-sm text-muted-foreground leading-relaxed mb-3">{e.description}</p>
+                <a
+                  href={e.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-sm text-primary font-medium hover:underline"
+                >
+                  More info
+                  <ExternalLink className="w-4 h-4" aria-hidden="true" />
+                </a>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
 
       <p className="text-muted-foreground leading-relaxed mb-8">
         The rest of this guide covers where Townsville's events happen and how to plan a visit
