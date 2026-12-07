@@ -32,8 +32,8 @@ const PAGE_PATH = "/guides/magnetic-island-ferry";
 const PAGE_URL = `${SITE}${PAGE_PATH}`;
 const PAGE_TITLE = "Magnetic Island Ferry: Timetable, Fares & Terminal Guide";
 const PAGE_DESCRIPTION =
-  "Magnetic Island ferry timetable, fares and terminals: the 20-minute passenger ferry from Breakwater and the Ross Street car ferry from South Townsville.";
-const LAST_UPDATED = "30 November 2026";
+  "Magnetic Island ferry from Townsville: first 5:30am (6:30am Sun), last 9:20pm (10:30pm Wed–Sat). Adult return $44 plus $2 fuel surcharge.";
+const LAST_UPDATED = "7 December 2026";
 const CHECKED = "Checked 30 November 2026";
 
 const SEALINK = "https://www.sealink.com.au/magnetic-island/ferry-information";
@@ -240,7 +240,7 @@ const MagneticIslandFerry = () => {
             "@context": "https://schema.org",
             "@type": "Article",
             headline: PAGE_TITLE,
-            dateModified: "2026-11-30",
+            dateModified: "2026-12-07",
             description: PAGE_DESCRIPTION,
             author: { "@type": "Person", name: "Duncan Ross" },
             publisher: { "@type": "Organization", name: "Townsville Guide" },
@@ -283,6 +283,18 @@ const MagneticIslandFerry = () => {
             <h1 className="text-3xl md:text-5xl font-bold text-foreground">
               Magnetic Island Ferry from Townsville
             </h1>
+            <p className="text-lg text-foreground leading-relaxed">
+              Passenger ferries leave Townsville from 5:30am Monday to Saturday (6:30am Sunday). The
+              last is 9:20pm, or 10:30pm Wednesday to Saturday. A SeaLink adult return is $44 plus a
+              $2 fuel surcharge. The first and Wednesday-to-Saturday late services may not run on
+              public holidays.
+            </p>
+            <p className="text-sm text-muted-foreground">
+              Prices and times checked 7 December 2026:{" "}
+              <ExternalLink href={SEALINK_TIMETABLE}>SeaLink timetable</ExternalLink>,{" "}
+              <ExternalLink href={SEALINK_FARES}>fares</ExternalLink> and{" "}
+              <ExternalLink href={SEALINK_FUEL_LEVY}>fuel surcharge</ExternalLink>.
+            </p>
             <p className="text-lg text-muted-foreground leading-relaxed">
               Two ferries cross from Townsville to Magnetic Island, from two different terminals.
               Walking on? Take the SeaLink passenger ferry from Breakwater Terminal: about 20

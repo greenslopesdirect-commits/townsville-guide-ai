@@ -29,7 +29,9 @@ import { triggerAiGuide } from "@/utils/aiGuide";
 import StingerSeasonNote from "@/components/StingerSeasonNote";
 
 const SITE = "https://www.townsvilleguide.com.au";
-const LAST_UPDATED = "5 August 2026";
+const LAST_UPDATED = "7 December 2026";
+const COUNCIL_STRAND = "https://www.townsville.qld.gov.au/facilities-and-recreation/parks-beaches-and-community-venues/the-strand";
+const COUNCIL_NETS = "https://www.townsville.qld.gov.au/facilities-and-recreation/parks-beaches-and-community-venues/lifeguard-hours-and-stinger-nets";
 
 const COUNCIL = "https://www.townsville.qld.gov.au/";
 const BEACHSAFE = "https://beachsafe.org.au/";
@@ -89,7 +91,7 @@ const TheStrand = () => {
     <>
       <SEOHead
         title="The Strand Townsville: Free Rockpool, Water Park & Parking"
-        description="The Strand, Townsville: a 2.2 km waterfront walk with the free Rockpool and Water Park, playgrounds, cafés, parking, dogs and swimming safety."
+        description="The Strand, Townsville: free Rockpool and Water Park (from 9am), stinger nets Nov–May, north net lifeguard 9am–5pm and parking on the promenade."
         canonical={`${SITE}/the-strand`}
         ogType="article"
         ogImage="https://www.townsvilleguide.com.au/the-strand-townsville-2.webp"
@@ -109,7 +111,7 @@ const TheStrand = () => {
               name: "Townsville Guide",
               url: SITE,
             },
-            dateModified: "2026-08-05",
+            dateModified: "2026-12-07",
           })}
         </script>
         <script type="application/ld+json">
@@ -162,6 +164,20 @@ const TheStrand = () => {
               The Strand Townsville: Rockpool, Water Park &amp; Waterfront Walk
             </h1>
             <p className="text-sm text-muted-foreground">Updated: {LAST_UPDATED}</p>
+            <p className="text-lg text-foreground leading-relaxed">
+              The Rockpool and Water Park are free. The Water Park opens at 9am and is closed
+              Tuesdays outside school and public holidays; the Rockpool closes Wednesdays for
+              cleaning, except public holidays. Stinger nets are in for stinger season (November to
+              May), and the north net has a lifeguard daily 9am to 5pm (to 6pm in the Christmas
+              school holidays). Park along The Strand promenade, or on Howitt Street for the
+              Rockpool.
+            </p>
+            <p className="text-sm text-muted-foreground">
+              Hours checked 7 December 2026:{" "}
+              <a href={COUNCIL_STRAND} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">Council's Strand page</a>{" "}
+              and{" "}
+              <a href={COUNCIL_NETS} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">lifeguard hours and stinger nets</a>.
+            </p>
             <p className="text-xl text-muted-foreground">
               The Strand is Townsville's 2.2-kilometre waterfront promenade, combining beaches,
               parkland, playgrounds, swimming areas, cafés and views across Cleveland Bay. It is one

@@ -6,7 +6,8 @@ import FoundingPartnerCTA from "@/components/FoundingPartnerCTA";
 import ThisWeekendInTownsville from "@/components/ThisWeekendInTownsville";
 import SuggestEventForm from "@/components/SuggestEventForm";
 import { getEventsSeo } from "@/lib/eventsSeo";
-import { UPDATED_ON } from "@/data/thisWeekend";
+import { UPDATED_ON, type WeekendItem } from "@/data/thisWeekend";
+import { eventSchemaJson } from "@/lib/eventSchema";
 import { Button } from "@/components/ui/button";
 import {
   Accordion,
@@ -42,16 +43,18 @@ const { title: TITLE, description: DESCRIPTION } = getEventsSeo();
 
 /**
  * Longer-running events listed under the weekend box. Edit alongside thisWeekend.ts each week.
- * Each one is hidden once its `until` date has passed.
+ * Each one is hidden once its `end` date has passed.
  */
-const ALSO_ON = [
+const ALSO_ON: WeekendItem[] = [
   {
     name: "Townsville City Lights",
     time: "Tue 1 – Thu 31 Dec",
     place: "Townsville CBD (Flinders Street, Sacred Heart Cathedral, St James Cathedral and more)",
     description: "Window displays, a Gratitude Tree and lit-up churches to wander past around the CBD all December.",
     link: "https://stablenq.com.au/townsville-city-lights",
-    until: "2026-12-31",
+    start: "2026-12-01",
+    end: "2026-12-31",
+    organizer: { name: "Stable NQ", url: "https://stablenq.com.au/" },
   },
   {
     name: "Perc Tucker Regional Gallery exhibitions",
@@ -59,13 +62,15 @@ const ALSO_ON = [
     place: "Perc Tucker Regional Gallery",
     description: "Four exhibitions, including EV2 Sportswear: The Short Family Collection and Young Indigenous Printmakers, are open with no booking needed.",
     link: "https://www.townsville.qld.gov.au/facilities-and-recreation/theatres-and-galleries/perc-tucker-regional-gallery/exhibitions",
-    until: "2027-01-17",
+    start: "2026-10-31",
+    end: "2027-01-17",
+    organizer: { name: "Townsville City Council", url: "https://www.townsville.qld.gov.au/" },
   },
 ];
 
 /** Today's date in Townsville as YYYY-MM-DD. */
 const TODAY = new Intl.DateTimeFormat("en-CA", { timeZone: "Australia/Brisbane" }).format(new Date());
-const CURRENT_ALSO_ON = ALSO_ON.filter((e) => TODAY <= e.until);
+const CURRENT_ALSO_ON = ALSO_ON.filter((e) => TODAY <= (e.end ?? e.start));
 
 const EVENT_TYPES = [
   {
@@ -311,12 +316,22 @@ const Events = () => (
         Riverway and Magnetic Island, with times, venues and a link to check each one.
       </p>
 
+      <p className="-mt-4 mb-6">
+        <a href="#this-weekend" className="font-medium text-primary hover:underline">
+          Jump to this weekend's events ↓
+        </a>
+      </p>
+
       {/* Weekly section: edit supabase/functions/_shared/thisWeekend.ts, nothing here. */}
       <ThisWeekendInTownsville />
 
       {CURRENT_ALSO_ON.length > 0 && (
         <section className="mb-8">
           <h2 className="text-2xl font-bold mb-4">Also on around town</h2>
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: eventSchemaJson(CURRENT_ALSO_ON) }}
+          />
           <div className="space-y-4">
             {CURRENT_ALSO_ON.map((e) => (
               <article key={e.name} className="rounded-xl border bg-card p-5">

@@ -786,7 +786,11 @@ const DogFriendly = () => {
                 Where current Council information confirms it, this area combines fenced dog exercise
                 areas with a playground, toilets, barbecues, pathways and family recreation
                 facilities. Children and dogs do not need to share the same fenced exercise space —
-                run them as separate parts of the outing.
+                run them as separate parts of the outing. For tides and swimming, see our{" "}
+                <Link to="/bushland-beach" className="text-primary hover:underline font-medium">
+                  Bushland Beach guide
+                </Link>
+                .
               </p>
             </div>
           </div>

@@ -29,6 +29,17 @@ const formatRange = (from: string, to: string, months: string[] = MONTHS): strin
   return fm === tm ? `${fd}–${td} ${months[fm - 1]}` : `${fd} ${months[fm - 1]}–${td} ${months[tm - 1]}`;
 };
 
+const MAX_DESCRIPTION = 154;
+
+/** "This weekend in Townsville (11–13 Dec): A, B, C and more." using as many of the first 3 as fit. */
+const weekendDescription = (range: string, names: string[]): string => {
+  const build = (count: number) =>
+    `This weekend in Townsville (${range}): ${names.slice(0, count).join(", ")} and more.`;
+  let count = Math.min(3, names.length);
+  while (count > 1 && build(count).length > MAX_DESCRIPTION) count -= 1;
+  return build(count);
+};
+
 /**
  * Title and meta description for /events. While the weekend list in thisWeekend.ts is current (same
  * rule as the weekend section) the title and description name the weekend; otherwise both are generic.
@@ -45,6 +56,6 @@ export const getEventsSeo = (
   const range = formatRange(data.from, data.to);
   return {
     title: `What's On in Townsville This Weekend, ${formatRange(data.from, data.to, LONG_MONTHS)}`,
-    description: `This weekend in Townsville (${range}): events, outdoor markets and what's on at The Strand, with times, venues and links. Updated weekly.`,
+    description: weekendDescription(range, data.items.map((i) => i.name)),
   };
 };

@@ -78,7 +78,8 @@ const NorthShoreTownsville = () => {
                 </div>
                 <p className="text-sm text-muted-foreground">
                   The Northern Beaches Leisure Centre offers an Olympic-sized pool, water slides, 
-                  and a splash park — perfect for families year-round.
+                  and a splash park — perfect for families year-round. For a nearby foreshore walk, see our{" "}
+                  <Link to="/bushland-beach" className="text-primary hover:underline">Bushland Beach guide</Link>.
                 </p>
               </CardContent>
             </Card>

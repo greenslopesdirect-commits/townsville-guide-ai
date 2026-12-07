@@ -36,7 +36,7 @@ const PATH = "/riverway";
 
 const TITLE = "Riverway Lagoons Townsville: Free Swimming, Hours & Parking";
 const DESCRIPTION =
-  "Riverway Lagoons in Townsville: free, lifeguarded swimming beside the Ross River, 400+ free car spaces, dog rules and the Council's current opening hours.";
+  "Riverway Lagoons: free lifeguarded swimming, open 6am–8pm daily November to April (6am–6pm May to October), with 400+ parking spaces on site.";
 
 const LAGOON_STATUS =
   "Riverway Lagoons operate during lifeguarded opening hours, which are longer in summer than in winter, and the gates are locked outside those times. Check Townsville City Council for the current schedule before visiting.";
@@ -160,7 +160,7 @@ const faqs = [
   },
   {
     q: "Is there parking at Riverway?",
-    a: "Yes. Council says there are more than 400 free public spaces on site, reached by turning into Village Boulevard at the lights where Riverway Drive meets High Range Drive. Parking closest to the lagoons fills first on hot weekends and during events.",
+    a: "Yes. Council says there are more than 400 public spaces on site, reached by turning into Village Boulevard at the lights where Riverway Drive meets High Range Drive. Parking closest to the lagoons fills first on hot weekends and during events.",
   },
   {
     q: "Can you get to Riverway without a car?",
@@ -238,6 +238,17 @@ const Riverway = () => {
           <h1 className="text-3xl md:text-5xl font-bold text-foreground mb-5">
             Riverway Lagoons Townsville: Free Swimming, Hours &amp; Parking
           </h1>
+          <p className="text-base md:text-lg text-foreground leading-relaxed max-w-3xl mx-auto mb-3">
+            Swimming at Riverway Lagoons is free, with lifeguards on duty during opening hours: 6am
+            to 8pm daily from 1 November to 30 April, and 6am to 6pm from 1 May to 31 October
+            (Christmas Day 2026: 9am to 5pm). There are more than 400 parking spaces on site.
+          </p>
+          <p className="text-sm text-muted-foreground max-w-3xl mx-auto mb-5">
+            Hours and parking checked 7 December 2026:{" "}
+            <a href="https://www.townsville.qld.gov.au/facilities-and-recreation/sport-and-leisure/townsville-pools/riverway-lagoons" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">Council's lagoons page</a>{" "}
+            and{" "}
+            <a href="https://www.townsville.qld.gov.au/facilities-and-recreation/parks-beaches-and-community-venues/riverway/visiting-riverway" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">visiting Riverway</a>.
+          </p>
           <p className="text-base md:text-lg text-muted-foreground leading-relaxed max-w-3xl mx-auto">
             Riverway is a free riverside recreation precinct in Thuringowa Central, on the banks of
             the Ross River. It brings together swimming lagoons, parklands, walking paths, a

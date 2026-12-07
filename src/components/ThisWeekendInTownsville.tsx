@@ -9,6 +9,7 @@ import {
   type ThisWeekendData,
   type WeekendItem,
 } from "@/data/thisWeekend";
+import { eventSchemaJson } from "@/lib/eventSchema";
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -43,33 +44,6 @@ const groupByDay = (items: WeekendItem[], from: string): [string, WeekendItem[]]
   }
   return [...days.entries()].sort(([a], [b]) => a.localeCompare(b));
 };
-
-/** schema.org Event list for the items on show. */
-const eventSchema = (items: WeekendItem[]) => ({
-  "@context": "https://schema.org",
-  "@graph": items.map((i) => ({
-    "@type": "Event",
-    name: i.name,
-    description: i.description,
-    startDate: i.start,
-    ...(i.end ? { endDate: i.end } : {}),
-    eventStatus: "https://schema.org/EventScheduled",
-    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
-    ...(i.free ? { isAccessibleForFree: true } : {}),
-    location: {
-      "@type": "Place",
-      name: i.place,
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: i.place,
-        addressLocality: "Townsville",
-        addressRegion: "QLD",
-        addressCountry: "AU",
-      },
-    },
-    url: i.link,
-  })),
-});
 
 const isValidItem = (i: WeekendItem): boolean =>
   Boolean(i && i.name && i.place && i.time && i.start && /^https:\/\//.test(i.link));
@@ -117,7 +91,7 @@ const ThisWeekendInTownsville = ({ data = THIS_WEEKEND }: { data?: ThisWeekendDa
   return (
     <section
       aria-labelledby="this-weekend"
-      className="mb-8 rounded-xl border-2 border-primary/30 bg-primary/5 p-6"
+      className="mb-8 scroll-mt-24 rounded-xl border-2 border-primary/30 bg-primary/5 p-6"
     >
       <h2 id="this-weekend" className="text-2xl font-bold mb-1 flex items-center gap-2">
         <CalendarDays className="w-6 h-6 text-primary" aria-hidden="true" />
@@ -130,7 +104,7 @@ const ThisWeekendInTownsville = ({ data = THIS_WEEKEND }: { data?: ThisWeekendDa
           <script
             type="application/ld+json"
             dangerouslySetInnerHTML={{
-              __html: JSON.stringify(eventSchema(items)).replace(/</g, "\\u003c"),
+              __html: eventSchemaJson(items),
             }}
           />
           <div className="space-y-6 mb-4">

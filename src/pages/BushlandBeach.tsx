@@ -75,6 +75,15 @@ const BushlandBeach = () => {
 
         <div className="container mx-auto max-w-4xl px-4 mt-8 relative z-30">
           <StingerSeasonNote className="mb-6" />
+          <section className="rounded-xl border-2 border-primary/30 bg-primary/5 p-5 mb-6" aria-labelledby="quick-answer">
+            <h2 id="quick-answer" className="text-lg font-bold text-foreground mb-2">Quick answer</h2>
+            <ul className="list-disc pl-5 space-y-1 text-foreground leading-relaxed">
+              <li><strong>Swimming:</strong> not recommended. Council lists no lifeguards and no stinger nets.</li>
+              <li><strong>Dogs:</strong> two fenced off-leash areas in <a href={COUNCIL_DOGS} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">Peggy Banfield Park</a>; the beach is not an off-leash area.</li>
+              <li><strong>Stingers:</strong> season runs November to May, and <a href={COUNCIL_NETS} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">no net is installed here</a>.</li>
+              <li><strong>Tides:</strong> walk around low tide; <a href={TIDES} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">check tide times</a>.</li>
+            </ul>
+          </section>
           {/* Quick Chips */}
           <div className="flex flex-wrap gap-2 mb-8">
             <span className="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-medium flex items-center gap-1">

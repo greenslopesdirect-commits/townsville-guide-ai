@@ -17,6 +17,7 @@
  *   start: "YYYY-MM-DDTHH:MM:00+10:00", or "YYYY-MM-DD" for a multi-day event with varying hours
  *   end:   same format, optional
  *   free:  true only if entry is free
+ *   organizer: { name, url? }, only when an official page names who runs it
  *
  * Rules:
  *   - Only list events you have checked against the council calendar or the organiser.
@@ -33,6 +34,8 @@ export interface WeekendItem {
   start: string;
   end?: string;
   free?: boolean;
+  /** Only when the organiser is named on an official page. */
+  organizer?: { name: string; url?: string };
 }
 
 export interface ThisWeekendData {
@@ -67,6 +70,7 @@ export const THIS_WEEKEND: ThisWeekendData = {
   items: [
     {
       name: "Townsville Fire v Southside Melbourne Flyers",
+      organizer: { name: "Townsville Fire" },
       place: "Townsville Entertainment and Convention Centre",
       time: "Fri 11 Dec, 6pm",
       description: "The Fire take on the Flyers in a WNBL home game.",
@@ -75,6 +79,7 @@ export const THIS_WEEKEND: ThisWeekendData = {
     },
     {
       name: "Christmas Lights Trail",
+      organizer: { name: "Townsville City Council", url: "https://www.townsville.qld.gov.au/" },
       place: "Flinders Street and Victoria Bridge, Townsville CBD",
       time: "Fri 11 – Sat 26 Dec, 6:45pm–11pm nightly",
       description: "A free self-guided trail of lights, projections, music and interactive installations through the city each evening.",
@@ -85,6 +90,7 @@ export const THIS_WEEKEND: ThisWeekendData = {
     },
     {
       name: "Willows Rotary Markets",
+      organizer: { name: "Townsville Rotary Markets", url: "https://townsvillerotarymarkets.com.au/" },
       place: "Willows Shopping Centre, Kirwan",
       time: "Sun 13 Dec, 7:30am–11:30am",
       description: "The weekly Sunday morning market, free entry.",
@@ -95,6 +101,7 @@ export const THIS_WEEKEND: ThisWeekendData = {
     },
     {
       name: "Cotters Market",
+      organizer: { name: "PUFT Events", url: "https://www.puftevents.com.au/" },
       place: "Flinders Street, Townsville CBD",
       time: "Sun 13 Dec",
       description: "The regular Sunday market of local food, produce and crafts in the city.",
@@ -112,6 +119,7 @@ export const THIS_WEEKEND: ThisWeekendData = {
     },
     {
       name: "Cotters Twilight Markets",
+      organizer: { name: "PUFT Events", url: "https://www.puftevents.com.au/" },
       place: "Flinders Street, Townsville CBD",
       time: "Sun 13 Dec, 4:30pm–8pm",
       description: "An evening market with stalls, food trucks, live entertainment and a visit from Santa, where the Christmas Lights Trail officially launches.",
