@@ -454,7 +454,7 @@ export const GUIDE_TRUST_BY_PATH: Record<string, Partial<GuideTrustMeta>> = {
     officialSources: [
       {
         name: "Great Barrier Reef Aquarium — official site",
-        url: "https://www.gbraquarium.com.au/",
+        url: "https://greatbarrierreefaquarium.au/",
       },
       {
         name: "Great Barrier Reef Marine Park Authority — Reef HQ redevelopment",
@@ -585,7 +585,7 @@ export const GUIDE_TRUST_BY_PATH: Record<string, Partial<GuideTrustMeta>> = {
       },
       {
         name: "Army Museum North Queensland",
-        url: "https://www.armymuseumnq.com.au/",
+        url: "https://army.gov.au/community/engage-and-learn/army-museums/army-museum-north-queensland",
       },
       {
         name: "Bureau of Meteorology — Townsville",
@@ -606,7 +606,7 @@ export const GUIDE_TRUST_BY_PATH: Record<string, Partial<GuideTrustMeta>> = {
       },
       {
         name: "Townsville City Council — Riverway Lagoons",
-        url: "https://www.townsville.qld.gov.au/facilities-and-recreation/sport-and-leisure-facilities/townsville-pools/riverway-lagoons",
+        url: "https://www.townsville.qld.gov.au/facilities-and-recreation/sport-and-leisure/townsville-pools/riverway-lagoons",
       },
       {
         name: "CityLibraries Townsville",

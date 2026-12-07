@@ -30,7 +30,7 @@ const TITLE = "Is Reef HQ Open? Townsville Aquarium Closure & 2029 Update";
 const DESCRIPTION =
   "Reef HQ is closed for redevelopment as the Great Barrier Reef Aquarium. See the current 2029 reopening target, project status and what to visit instead.";
 
-const AQUARIUM = "https://www.gbraquarium.com.au/";
+const AQUARIUM = "https://greatbarrierreefaquarium.au/";
 const GBRMPA = "https://www.gbrmpa.gov.au/great-barrier-reef-aquarium";
 
 const RELATED = [

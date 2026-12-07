@@ -93,7 +93,7 @@ const STATUS_CHECKS = [
   },
   {
     name: "Riverway Lagoons — Townsville City Council",
-    url: "https://www.townsville.qld.gov.au/facilities-and-recreation/sport-and-leisure-facilities/townsville-pools/riverway-lagoons",
+    url: "https://www.townsville.qld.gov.au/facilities-and-recreation/sport-and-leisure/townsville-pools/riverway-lagoons",
     text: "Current supervised opening hours and any temporary closures.",
   },
   {
@@ -352,7 +352,7 @@ const Riverway = () => {
               locked gates, so a 30-second check saves a wasted trip — especially with children in
               the car. The official hours are on the{" "}
               <a
-                href="https://www.townsville.qld.gov.au/facilities-and-recreation/sport-and-leisure-facilities/townsville-pools/riverway-lagoons"
+                href="https://www.townsville.qld.gov.au/facilities-and-recreation/sport-and-leisure/townsville-pools/riverway-lagoons"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-primary underline underline-offset-2"

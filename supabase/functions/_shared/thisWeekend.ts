@@ -106,7 +106,7 @@ export const THIS_WEEKEND: ThisWeekendData = {
       place: "Horseshoe Bay foreshore, Magnetic Island",
       time: "Sun 13 Dec, 9am–2pm",
       description: "The weekly Sunday market on the beachfront at Horseshoe Bay.",
-      link: "https://whatson.townsville.qld.gov.au/events/magnetic-island-markets",
+      link: "https://www.townsville.qld.gov.au/about-townsville/shopping-and-markets",
       start: "2026-12-13T09:00:00+10:00",
       end: "2026-12-13T14:00:00+10:00",
     },

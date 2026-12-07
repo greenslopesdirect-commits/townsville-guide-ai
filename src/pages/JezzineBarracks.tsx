@@ -89,7 +89,7 @@ const STATUS_CHECKS = [
   },
   {
     name: "Army Museum North Queensland",
-    url: "https://www.armymuseumnq.com.au/",
+    url: "https://army.gov.au/community/engage-and-learn/army-museums/army-museum-north-queensland",
     text: "Current opening days, admission conditions and visitor information.",
   },
   {
