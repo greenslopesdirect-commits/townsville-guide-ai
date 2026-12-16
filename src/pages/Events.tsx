@@ -60,11 +60,21 @@ const ALSO_ON: WeekendItem[] = [
     name: "Perc Tucker Regional Gallery exhibitions",
     time: "Until Sun 17 Jan 2027",
     place: "Perc Tucker Regional Gallery",
-    description: "Five exhibitions, including EV2 Sportswear: The Short Family Collection and Young Indigenous Printmakers, with no booking needed. The gallery is closed from 5pm Thu 24 Dec 2026 until 10am Tue 5 Jan 2027.",
+    description: "Five exhibitions, including the North Queensland Ceramic Awards and Young Indigenous Printmakers, with no booking needed (the gallery is closed from 5pm Thu 24 Dec 2026 until 10am Tue 5 Jan 2027).",
     link: "https://www.townsville.qld.gov.au/facilities-and-recreation/theatres-and-galleries/perc-tucker-regional-gallery/exhibitions",
     start: "2026-10-31",
     end: "2027-01-17",
     organizer: { name: "Townsville City Council", url: "https://www.townsville.qld.gov.au/" },
+  },
+  {
+    name: "Greased Lightning dinner show",
+    time: "Sat 19 Dec, doors 5pm",
+    place: "Stage Door Theatre Restaurant, Arcadia, Magnetic Island",
+    description: "A comedy cabaret with a three-course meal, from $113 to $119, with ferry and bus tickets extra.",
+    link: "https://whatson.townsville.qld.gov.au/events/greased-lightning",
+    start: "2026-12-19T17:00:00+10:00",
+    end: "2026-12-19T21:15:00+10:00",
+    organizer: { name: "Stage Door Enterprises" },
   },
 ];
 
