@@ -6,7 +6,7 @@ import FoundingPartnerCTA from "@/components/FoundingPartnerCTA";
 import ThisWeekendInTownsville from "@/components/ThisWeekendInTownsville";
 import SuggestEventForm from "@/components/SuggestEventForm";
 import { getEventsSeo } from "@/lib/eventsSeo";
-import { UPDATED_ON, type WeekendItem } from "@/data/thisWeekend";
+import { ALSO_ON, UPDATED_ON } from "@/data/thisWeekend";
 import { eventSchemaJson } from "@/lib/eventSchema";
 import { Button } from "@/components/ui/button";
 import {
@@ -40,62 +40,6 @@ const WHATS_ON_URL = "https://whatson.townsville.qld.gov.au/";
 
 // The description names the weekend while thisWeekend.ts is up to date; generic wording otherwise.
 const { title: TITLE, description: DESCRIPTION } = getEventsSeo();
-
-/**
- * Longer-running events listed under the weekend box. Edit alongside thisWeekend.ts each week.
- * Each one is hidden once its `end` date has passed.
- */
-const ALSO_ON: WeekendItem[] = [
-  {
-    name: "Townsville City Lights",
-    time: "Tue 1 – Thu 31 Dec",
-    place: "Townsville CBD (Flinders Street, Sacred Heart Cathedral, St James Cathedral and more)",
-    description: "Window displays, a Gratitude Tree and lit-up churches to wander past around the CBD all December.",
-    link: "https://stablenq.com.au/townsville-city-lights",
-    start: "2026-12-01",
-    end: "2026-12-31",
-    organizer: { name: "Stable NQ", url: "https://stablenq.com.au/" },
-  },
-  {
-    name: "Perc Tucker Regional Gallery exhibitions",
-    time: "Until Sun 17 Jan 2027",
-    place: "Perc Tucker Regional Gallery",
-    description: "Five exhibitions, including the North Queensland Ceramic Awards and Young Indigenous Printmakers, with no booking needed (the gallery is closed from 5pm Thu 24 Dec 2026 until 10am Tue 5 Jan 2027).",
-    link: "https://www.townsville.qld.gov.au/facilities-and-recreation/theatres-and-galleries/perc-tucker-regional-gallery/exhibitions",
-    start: "2026-10-31",
-    end: "2027-01-17",
-    organizer: { name: "Townsville City Council", url: "https://www.townsville.qld.gov.au/" },
-  },
-  {
-    name: "Christmas carols and Santa at The Ville",
-    time: "Fri 18 – Sat 19 Dec: Santa Fri 6pm–7.30pm, carols Sat 6pm–7.45pm",
-    place: "The Ville Resort-Casino and Ardo, Sir Leslie Thiess Drive",
-    description: "Santa roams The Ville on Friday night, and Saturday's carols run in The Ville foyer from 6pm and the Ardo foyer from 7pm.",
-    link: "https://www.the-ville.com.au/whats-on/surprise-and-delight/",
-    start: "2026-12-18T18:00:00+10:00",
-    end: "2026-12-19T19:45:00+10:00",
-    organizer: { name: "The Ville Resort-Casino", url: "https://www.the-ville.com.au/" },
-  },
-  {
-    name: "A Very Merry Dog Act Christmas",
-    time: "Sat 19 Dec, 7pm–11pm",
-    place: "Otherwise Bar, 87–95 Flinders Street",
-    description: "A Christmas gig with Dog Act, Late Nov (acoustic), Dipped in Honey and Boyes Court, $20 presale or $25 at the door.",
-    link: "https://events.humanitix.com/a-very-merry-dog-act-christmas",
-    start: "2026-12-19T19:00:00+10:00",
-    end: "2026-12-19T23:00:00+10:00",
-  },
-  {
-    name: "Greased Lightning dinner show",
-    time: "Sat 19 Dec, doors 5pm",
-    place: "Stage Door Theatre Restaurant, Arcadia, Magnetic Island",
-    description: "A comedy cabaret with a three-course meal, from $113 to $119, with ferry and bus tickets extra.",
-    link: "https://whatson.townsville.qld.gov.au/events/greased-lightning",
-    start: "2026-12-19T17:00:00+10:00",
-    end: "2026-12-19T21:15:00+10:00",
-    organizer: { name: "Stage Door Enterprises" },
-  },
-];
 
 /** Today's date in Townsville as YYYY-MM-DD. */
 const TODAY = new Intl.DateTimeFormat("en-CA", { timeZone: "Australia/Brisbane" }).format(new Date());

@@ -2,7 +2,7 @@
 import "https://deno.land/x/xhr@0.1.0/mod.ts";
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 // Same data file the "This weekend in Townsville" box on the site uses (via src/data/thisWeekend.ts), so the assistant never has its own copy.
-import { COUNCIL_WHATS_ON_URL, THIS_WEEKEND } from "../_shared/thisWeekend.ts";
+import { ALSO_ON, COUNCIL_WHATS_ON_URL, THIS_WEEKEND, type WeekendItem } from "../_shared/thisWeekend.ts";
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -61,13 +61,15 @@ function checkRateLimit(clientIP: string): { allowed: boolean; remaining: number
 
 const EVENTS_PAGE_URL = 'https://www.townsvilleguide.com.au/events';
 
-// Builds the EVENTS part of the live-source map from src/data/thisWeekend.ts.
-// Mirrors the site box: the list is used until the day after `to`; after that it is treated as not updated.
+// Builds the EVENTS part of the live-source map from ../_shared/thisWeekend.ts.
+// Mirrors the /events page: the box list is used until the day after `to`, and each "Also on around town"
+// event is used until its own end date has passed.
 function buildEventsSection(todayISO: string): string {
   const { from, to, items } = THIS_WEEKEND;
-  const hasCurrentList = items.length > 0 && todayISO <= to;
+  const weekend = todayISO <= to ? items : [];
+  const alsoOn = ALSO_ON.filter((i) => todayISO <= (i.end ?? i.start));
 
-  if (!hasCurrentList) {
+  if (weekend.length === 0 && alsoOn.length === 0) {
     return `EVENTS / what's on / tonight / this weekend / markets / gigs:
 - Our weekend list has not been updated yet. You have NO event data for this weekend. Never list or guess any events.
 - Say the weekend list isn't updated yet, then give these two links:
@@ -75,23 +77,34 @@ function buildEventsSection(todayISO: string): string {
 - [Townsville Events Guide](${EVENTS_PAGE_URL})`;
   }
 
-  const list = items
-    .map((i) => `- ${i.name} | ${i.time} | ${i.place} | listing: ${i.link}`)
-    .join('\n');
+  const toLines = (list: WeekendItem[]) =>
+    list
+      .map((i) => {
+        const first = i.start.slice(0, 10);
+        const last = (i.end ?? i.start).slice(0, 10);
+        const dates = first === last ? first : `${first} to ${last}`;
+        return `- ${i.name} | ${i.time} | ${dates} | ${i.place} | ${i.description} | listing: ${i.link}`;
+      })
+      .join('\n');
+
+  const weekendBlock = weekend.length
+    ? `WEEKEND PICKS for ${from} to ${to}:\n${toLines(weekend)}`
+    : "WEEKEND PICKS: not updated yet. Say the weekend picks aren't updated yet before listing anything below.";
+  const alsoBlock = alsoOn.length ? `\n\nALSO ON AROUND TOWN:\n${toLines(alsoOn)}` : '';
 
   return `EVENTS / what's on / tonight / this weekend / markets / gigs:
-This is the ONE exception to the "no live data" rule. Townsville Guide keeps a curated weekend list for ${from} to ${to}. It is the ONLY event data you have. It is below, one event per line as: name | day and time | venue | listing link.
+This is the ONE exception to the "no live data" rule. Townsville Guide keeps two curated event lists. Together they are the ONLY event data you have, one event per line as: name | day and time | dates covered | venue | description | listing link.
 
-${list}
+${weekendBlock}${alsoBlock}
 
 How to answer "what's on this weekend / tonight / Saturday / Sunday / Friday":
-- List the matching events from the list above, each with its day and time, and its venue. Name each event as a markdown link to its listing link.
-- If the user names a day or "tonight", list only events on that day (today's date is given at the top). If none match, say none are in our list for that day.
-- Then link [Townsville Events Guide](${EVENTS_PAGE_URL}) for the full weekend list and [What's On Townsville (official calendar)](${COUNCIL_WHATS_ON_URL}) for anything else.
+- List EVERY matching event from BOTH lists, each with its day and time, and its venue. Name each event as a markdown link to its listing link. Give the weekend picks first, then the others under "Also on around town". Keep each to one line so none are left out.
+- If the user names a day or "tonight", list only events whose dates cover that day (today's date is given at the top), using any day-by-day times in the entry. If none match, say none are in our list for that day.
+- Then link [Townsville Events Guide](${EVENTS_PAGE_URL}) for the full list and [What's On Townsville (official calendar)](${COUNCIL_WHATS_ON_URL}) for anything else.
 - Add a short note that times and details can change, so confirm with the organiser before going.
-- An event that runs over more than one day (a two-day market or festival, say) must appear ONCE only, under its first day, with its full date range exactly as written in the list. Never repeat it under the later day. If the user asks only about a later day it covers (e.g. Sunday), include it once there and say it runs on both days.
-- NEVER invent, add, or "round out" events, dates, times, venues or prices. Use only what is in the list. If asked about an event not in the list, say you don't have it and point to the official calendar.
-- This list does not extend beyond ${to}. For any other dates, route to the official calendar and Events Guide.`;
+- An event that runs over more than one day must appear ONCE only, with its full date range exactly as written in the list. Never repeat it under a later day.
+- NEVER invent, add, or "round out" events, dates, times, venues or prices. Use only what is in the lists. If asked about an event not in them, say you don't have it and point to the official calendar.
+- For dates these lists do not cover, route to the official calendar and Events Guide.`;
 }
 
 serve(async (req) => {
